@@ -3,9 +3,7 @@
 ## PYPROJECT.TOML
 
 <details>
-<summary>How do I add new Tokens for my project?</summary>
-
-### How do I add new Tokens for my project?
+<summary><a id="add-new-token-value">How do I add new Tokens for my project?</a></summary>
 
 Tokens are only available during the build process.
 
@@ -39,9 +37,7 @@ print(token.get_token("my_token")
 </details>
 
 <details>
-<summary>How can I add a new config value that can be accessed by the extension?</summary>
-
-### How can I add a new config value that can be accessed by the extension?
+<summary><a id="add-new-config-value">How can I add a new config value that can be accessed by the extension?</a></summary>
 
 This is a multi step process.
 
@@ -52,8 +48,6 @@ This is a multi step process.
 **Step 1:** Add the new config value to the `pyproject.toml` file.
 
 Add your config value to the `pyproject.toml` file under the [[tool.oxt.config]](./pyproject.toml#tooloxtconfig) section. The key is the name of the config value and the value is the default value.
-
-```toml
 
 ```toml
 [tool.oxt.config]
