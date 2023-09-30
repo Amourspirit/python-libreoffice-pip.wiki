@@ -316,10 +316,9 @@ This is the name of the compiled OTX file. The default is `OooPip` and should be
 
 ##### pip_wheel_url
 
-This is the url where pip can be downloaded as a wheel (zip) file. This is used by the extension to install pip on Flatpak. Flatpak does not allow the extension to download `get-pip.py` and install pip. So instead the extension installs pip using a wheel (zip) file that is download from `pip_wheel_url`.
+This is the url where pip can be downloaded as a wheel (zip) file. This is used by the extension to install pip on Flatpak. Flatpak does not allow the extension to download `get-pip.py` and install pip. So instead the extension installs pip using a wheel (zip) file that is download from [pip_wheel_url](#pip_wheel_url).
 
 This value does not require being updated. When pip is installed via its wheel file then `pip install --upgrade --force-reinstall pip` is used to upgrade pip to the latest version.
-
 
 ##### py_pkg_dir
 
