@@ -5,7 +5,7 @@
 <details>
 <summary><a id="will-it-slow_down">Will extension generated with this template slow down LibreOffice?</a></summary>
 
-[&#x1F517;](#user-content-will-it-slow_down)
+[![permalink]](#user-content-will-it-slow_down)
 
 No. The extension is run when LibreOffice starts. There is a build in version rules engine that checks if the required package versions are installed, no pip or internet required for this check. If the required package versions are installed then no other code is run. This usually takes less than a `1/10th` of a second.
 
@@ -20,7 +20,7 @@ After initial install the extension will not slow down LibreOffice.
 <details>
 <summary><a id="where-log-file">Where is the log file?</a></summary>
 
-[&#x1F517;](#user-content-where-log-file)
+[![permalink]](#user-content-where-log-file)
 
 If logging is enabled then the log file is located in the LibreOffice `user` directory. The log file name is determined by [log_name](./pyproject.toml#log_name) token value.
 
@@ -53,7 +53,7 @@ The environment variable and how to access it can be shared in your readme for y
 <details>
 <summary><a id="turn-off-logging">Can I turn of logging for my extension?</a></summary>
 
-[&#x1F517;](#user-content-turn-off-logging)
+[![permalink]](#user-content-turn-off-logging)
 
 Yes. Logging can be turned off by setting [log_file](./pyproject.toml#log_file) to an empty string. This will prevent a log file from being created.
 
@@ -64,14 +64,12 @@ log_file = ""
 
 </details>
 
-
-
 ## PYPROJECT.TOML
 
 <details>
 <summary><a id="add-new-token-value">How do I add new Tokens for my project?</a></summary>
 
-[&#x1F517;](#user-content-add-new-token-value)
+[![permalink]](#user-content-add-new-token-value)
 
 Tokens are only available during the build process.
 
@@ -107,7 +105,7 @@ print(token.get_token("my_token")
 <details>
 <summary><a id="add-new-config-value">How can I add a new config value that can be accessed by the extension?</a></summary>
 
-[&#x1F517;](#user-content-add-new-config-value)
+[![permalink]](#user-content-add-new-config-value)
 
 This is a multi step process.
 
@@ -194,3 +192,20 @@ self._logger.info(config.my_config)
 Note that the `Config` class is a singleton and only one instance of the class is created. This is done to prevent the `config.json` file from being read multiple times.
 
 </details>
+
+## Extension
+
+<details>
+<summary><a id="install-default-ext">Can the default template extension be installed?</a></summary>
+
+[![permalink]](#user-content-install-default-ext)
+
+Yes. The default template extension can be installed.
+
+If your run this repository in a Codespace and run `python -m make build` on the command line it will build the extension in the `tmp_dist` directory. By default the `verr` and `typing-extensions` packages will be included. This is just for demonstration purposes and these packages can be removed from your extension.
+
+The extension can then be installed by using the `Extension Manager` in LibreOffice.
+
+</details>
+
+[permalink]: https://user-images.githubusercontent.com/4193389/271795513-7155e6fa-e5aa-46c5-8023-77fbf80a3e4b.svg
