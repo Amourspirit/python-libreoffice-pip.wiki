@@ -1,17 +1,19 @@
 # FAQ
 
-## Geneeral
+## General
 
 <details>
 <summary><a id="will-it-slow_down">Will extension generated with this template slow down LibreOffice?</a></summary>
 
 [&#x1F517;](#user-content-will-it-slow_down)
 
-No. The extension is run when LibreOffice starts. There is a build in version rules engine that checks if the required package versions are installed. If the required package versions are installed then no other code is run. This usually takes less than a `1/10th` of a second.
+No. The extension is run when LibreOffice starts. There is a build in version rules engine that checks if the required package versions are installed, no pip or internet required for this check. If the required package versions are installed then no other code is run. This usually takes less than a `1/10th` of a second.
 
-If the required package versions are not installed then the extension will install the required packages. This can take some time and depends on several factors. Up to `5` minutes may be expected for python packages that take some time to install. This is no a limitation of the extension but rather a limitation of the python package that is being installed.
+If the required package versions are not installed then the extension will install the required packages. This can take some time and depends on several factors. Up to `5` minutes may be expected for python packages that take some time to install. This is not a limitation of the extension but rather a limitation of the python package that is being installed.
 
 After initial install the extension will not slow down LibreOffice.
+
+**Note:** Because some python packages take some time to install it is recommended that you test your extension and let your users know if the install process will take some time.
 
 </details>
 
@@ -82,7 +84,7 @@ my_token = "some_value
 
 When tokens are read in then are stored in a dictionary and each token key is modified to have `___` appended and prepended to the token key. This is to make it easier to use tokens in code.
 
-During the build process the tokens are replaced with their values. The files that are automatticley processed are determined by the config value [token_file_ext](./pyproject.toml#token_file_ext)
+During the build process the tokens are replaced with their values. The files that are automatically processed are determined by the config value [token_file_ext](./pyproject.toml#token_file_ext)
 
 To use your token value in a file you can use the following syntax:
 

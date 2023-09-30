@@ -293,7 +293,7 @@ This is the directory that the extension is built in. This directory is deleted 
 
 ##### dist_dir
 
-This is the directory that the extension is comiled to during the build process. The default is `tmp_dist` and should be changed. Setting this value to `dist` will cause the extension to be compiled `dist` directory in the project root.
+This is the directory that the extension is compiled to during the build process. The default is `tmp_dist` and should be changed. Setting this value to `dist` will cause the extension to be compiled `dist` directory in the project root.
 
 By default `tmp_dist` is added to the `.gitignore` file. This means the `tmp_dist` directory will not be added to the git repository. By setting this value to `dist_dir = "dist"` it will be include on GitHub. This is usually a good idea. By including the `dist` directory on GitHub it makes it possible for LibreOffice to update the extension from GitHub. Also it makes it possible for users to download the extension from GitHub.
 
