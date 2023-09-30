@@ -1,5 +1,69 @@
 # FAQ
 
+## Geneeral
+
+<details>
+<summary><a id="will-it-slow_down">Will extension generated with this template slow down LibreOffice?</a></summary>
+
+[&#x1F517;](#user-content-will-it-slow_down)
+
+No. The extension is run when LibreOffice starts. There is a build in version rules engine that checks if the required package versions are installed. If the required package versions are installed then no other code is run. This usually takes less than a `1/10th` of a second.
+
+If the required package versions are not installed then the extension will install the required packages. This can take some time and depends on several factors. Up to `5` minutes may be expected for python packages that take some time to install. This is no a limitation of the extension but rather a limitation of the python package that is being installed.
+
+After initial install the extension will not slow down LibreOffice.
+
+</details>
+
+<details>
+<summary><a id="where-log-file">Where is the log file?</a></summary>
+
+[&#x1F517;](#user-content-where-log-file)
+
+If logging is enabled then the log file is located in the LibreOffice `user` directory. The log file name is determined by [log_name](./pyproject.toml#log_name) token value.
+
+When the extension loads it adds the log file location into a custom environment variable.
+
+The environment variable can be found in the log file when [log_level](./pyproject.toml#log_level) is set to `DEBUG` and the extension is loaded.
+
+```log
+2023-09-30 15:43:32,795 - uno_component - DEBUG - Log Path Environment Name: ORG_OPENOFFICE_EXTENSIONS_OOOPIP_LOG_FILE
+```
+
+The environment variable name is the [lo_identifier](pyproject.toml#lo_identifier) token value converted to upper case and `.` is replaced with `_` and finally `_LOG_FILE` appended to the end.
+
+For example if the [lo_identifier](pyproject.toml#lo_identifier) token value is `org.openoffice.extensions.ooopip` then the environment variable name is `ORG_OPENOFFICE_EXTENSIONS_OOOPIP_LOG_FILE`.
+
+This environment variable can be accessed by python code. In the following example the [APSO](https://extensions.libreoffice.org/en/extensions/show/apso-alternative-script-organizer-for-python) extension is used to access the environment variable.
+
+```python
+
+```python
+>>> import os
+>>> os.environ["ORG_OPENOFFICE_EXTENSIONS_OOOPIP_LOG_FILE"]
+'C:\\Users\\user\\AppData\\Roaming\\LibreOffice\\4\\user\\pip_install.log'
+```
+
+The environment variable and how to access it can be shared in your readme for your extension. This will allow users to easily find the log file.
+
+</details>
+
+<details>
+<summary><a id="turn-off-logging">Can I turn of logging for my extension?</a></summary>
+
+[&#x1F517;](#user-content-turn-off-logging)
+
+Yes. Logging can be turned off by setting [log_file](./pyproject.toml#log_file) to an empty string. This will prevent a log file from being created.
+
+```toml
+[tool.oxt.token]
+log_file = ""
+```
+
+</details>
+
+
+
 ## PYPROJECT.TOML
 
 <details>
