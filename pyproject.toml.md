@@ -246,6 +246,33 @@ It is critical the each project have a unique value for `lo_pip`. If two project
 
 Even though the module gets unloaded when the extension class is destructed, Python does not always destruct the extension class before the next extension is loaded. So if two extensions have the same `lo_pip` value then the second extension will not be able to load the module.
 
+##### platform
+
+This is the platform(s) that your extension can run on.
+The default value is `platform = "all"`. For more then one platform separate the values by `,`.
+
+Be careful with this setting. There is a table for [Platform Tokens](https://wiki.documentfoundation.org/Documentation/DevGuide/Extensions#Platform_Tokens); However, it seem to be incomplete.
+
+For instance when platform is set to `windows_x86` your plugin will install into LibreOffice 32 bit but not LibreOffice 64 bit.
+
+In `description.xml`:
+
+```xml
+<platform value="windows_x86"/>
+```
+
+The `windows_x86_64` platform value allows for 64 bit installation.
+
+Set `platform = "windows_x86, windows_x86_64"` for 32 bit and 64 bit.
+
+LiberOffice Windows platform install for 32 bit and 64 bit will look like the following:
+
+```xml
+<platform value="windows_x86,windows_x86_64" />
+```
+
+`windows_x86_64` was found in [core/configure.ac](https://github.com/LibreOffice/core/blob/master/configure.ac) source file. Search the source file for `PLATFORMID` to find other possible platform values.
+
 ### [tool.oxt.config]
 
 This is the section that contains configuration values used by the build process. In the build process tokens are loaded before configuration values. So configuration values can contain tokens from [[tool.oxt.token]](#tooloxttoken).

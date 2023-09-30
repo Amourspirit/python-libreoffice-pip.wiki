@@ -73,6 +73,20 @@ authors = ["My Name <myname@nonexisting.com>"]
 
 See Also: [pyproject.toml](./pyproject.toml)
 
+## Clean up OXT
+
+The `oxt` directory contains a sub-directory named `pythonpath` with a snippet of code for example purposes.
+If you are not replacing this code then delete the `pythonpath` sub-directory.
+
+## Icons
+
+`oxt/icons` contains three icons. These are the icons for your extension. They should be replaced with your custom icons.
+
+- `icon.png` is a `42x42` pixel file.
+- `icon26.png` is a `26x26` pixel file.
+- `icon16.png` is a `16x16` pixel file.
+
+
 ## Build the extension
 
 Build the extension by running the following command:
