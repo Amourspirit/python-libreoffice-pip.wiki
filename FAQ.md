@@ -5,6 +5,8 @@
 <details>
 <summary><a id="add-new-token-value">How do I add new Tokens for my project?</a></summary>
 
+[&#x1F517;](#add-new-token-value)
+
 Tokens are only available during the build process.
 
 [Tokens](./pyproject.toml#tooloxttoken) can be added by simply adding in a key value pair to the `pyproject.toml` file. The key is the name of the token and the value is the token itself.
@@ -38,6 +40,8 @@ print(token.get_token("my_token")
 
 <details>
 <summary><a id="add-new-config-value">How can I add a new config value that can be accessed by the extension?</a></summary>
+
+[&#x1F517;](#add-new-config-value)
 
 This is a multi step process.
 
