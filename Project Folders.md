@@ -5,6 +5,12 @@ The rest of the folders are from the [Live LibreOffice Python](https://github.co
 
 ### Files
 
+#### pyproject.toml
+
+The `./pyproject.toml` file is the main configuration file for the project.
+
+See the [pyproject.toml](./pyproject.toml) file for more information.
+
 #### make.py
 
 The `./make.py` file is the main entry point for building the extension.
@@ -43,6 +49,12 @@ The name of this folder is set in the [dist_dir](pyproject.toml#dist_dir) config
 The `./tmp_dist` folder is excluded in `.gitignore` and therefore the [dist_dir](pyproject.toml#dist_dir) configuration setting should not be changed to something like `dist_dir = "dist"`.
 
 When the the extension is built the outputted extension (`.oxt`) and update file will be placed in this folder.
+
+### test
+
+`./test` folder is where the tests are located.
+
+To run test type `pytest` on the command line.
 
 ### Other Files and Folders
 

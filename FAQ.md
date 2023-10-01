@@ -64,6 +64,24 @@ log_file = ""
 
 </details>
 
+<details>
+<summary><a id="require-this-template">Am I required to use this template to create an extension with pip support?</a></summary>
+
+[![permalink]](#user-content-require-this-template)
+
+No. Although this template is designed to make it easier to create an extension with pip support it is not required to create your own pip enabled extension.
+
+The short of it is you would need to copy the following into your project.
+
+- [files](./Project-Folders#files)
+- [Source Folders](./Project-Folders#source-folders)
+
+It is not necessary to copy the entire `./pyproject.toml` file. Just the relevant sections. See [pyproject.toml](./pyproject.toml) for more information.
+
+That being said it is highly recommended that you use this template to create your extension for the many advantages it offers.
+
+</details>
+
 ## Build
 
 <details>

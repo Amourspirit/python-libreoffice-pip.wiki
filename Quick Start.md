@@ -1,8 +1,17 @@
-## Create a new repository
+## Quick Start Steps
+
+1. Create a new repository from this template.
+2. Run in Codespace or Dev Container.
+3. Running Locally
+4. Update configuration
+5. Clean up OXT
+6. Icons
+
+### Step 1. Create a new repository
 
 Create a new repository by clicking the green "Use this template" button on the repository's GitHub page.
 
-### Run in Codespace or Dev Container
+### Step 2. Run in Codespace or Dev Container
 
 Because this project is a template of [Live LibreOffice Python](https://github.com/Amourspirit/live-libreoffice-python) is is possible to run this project in a Codespace or a Dev Container. This is not required. All of the following steps can be done right in the Codespace. Of course that project can also be cloned to your local machine and run there.
 
@@ -10,7 +19,7 @@ The default port is `3020`. See [Opening LibreOffice in Vs Code](https://github.
 
 See Also: Live LibreOffice Python [Getting Started](https://github.com/Amourspirit/live-libreoffice-python/wiki/Getting-Started)
 
-### Running Locally
+### Step 3. Running Locally
 
 Clone your new repository to your local machine.
 
@@ -24,10 +33,9 @@ poetry install
 
 See Also: Guide [Configure a Poetry environment](https://python-ooo-dev-tools.readthedocs.io/en/latest/guide/virtual_env/poetry_env.html)
 
-## Update configuration
+### Step 4. Update configuration
 
 In the `pyproject.toml` file, update the following fields:
-
 
 Configure main [config](./pyproject.toml#tooloxtconfig) section.
 
@@ -54,12 +62,14 @@ log_name = "My Extension"
 lo_pip = "my_extension"
 ```
 
-Add your python package requirements to the `pyproject.toml` file:
+Remove existing packages and add your python package requirements to the `pyproject.toml` file:
 
 ```toml
 [tool.oxt.requirements]
 verr = ">=1.1.2"
 ```
+
+See Also: [[tool.oxt.requirements]](pyproject.toml#tooloxtrequirements)
 
 Configure poetry section.
 
@@ -73,19 +83,18 @@ authors = ["My Name <myname@nonexisting.com>"]
 
 See Also: [pyproject.toml](./pyproject.toml)
 
-## Clean up OXT
+### Step 5. Clean up OXT
 
 The `oxt` directory contains a sub-directory named `pythonpath` with a snippet of code for example purposes.
 If you are not replacing this code then delete the `pythonpath` sub-directory.
 
-## Icons
+### Step 6. Icons
 
 `oxt/icons` contains three icons. These are the icons for your extension. They should be replaced with your custom icons.
 
 - `icon.png` is a `42x42` pixel file.
 - `icon26.png` is a `26x26` pixel file.
 - `icon16.png` is a `16x16` pixel file.
-
 
 ## Build the extension
 
