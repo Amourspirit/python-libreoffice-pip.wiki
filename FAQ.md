@@ -64,6 +64,30 @@ log_file = ""
 
 </details>
 
+## Build
+
+<details>
+<summary><a id="how-to-build">How do I build my extension?</a></summary>
+
+[![permalink]](#user-content-how-to-build)
+
+Building the extension is done by running the `make.py` file.
+
+```bash
+python -m make build
+```
+
+This will build the extension and place the output in the `tmp_dist` folder.
+The location of the `tmp_dist` folder is determined by the [dist_dir](./pyproject.toml#dist_dir) config value.
+
+There is an intermediate step. Before the extension is built the `build` folder is created and the extension is built to this folder.
+The `build` folder is excluded in `.gitignore` and therefore the [build_dir](./pyproject.toml#build_dir) config value should not be changed unless the `.gitignore` file is also updated.
+
+The contents in the `build` folder are zipped into the extension file. The extension file is placed in the `tmp_dist` folder.
+
+</details>
+
+
 ## PYPROJECT.TOML
 
 <details>
@@ -205,6 +229,8 @@ Yes. The default template extension can be installed.
 If your run this repository in a Codespace and run `python -m make build` on the command line it will build the extension in the `tmp_dist` directory. By default the `verr` and `typing-extensions` packages will be included. This is just for demonstration purposes and these packages can be removed from your extension.
 
 The extension can then be installed by using the `Extension Manager` in LibreOffice.
+
+The location that the extension is save in during build is determined by the [#dist_dir](./pyproject.toml#dist_dir) setting.
 
 </details>
 
