@@ -22,7 +22,7 @@ After initial install the extension will not slow down LibreOffice.
 
 [![permalink]](#user-content-where-log-file)
 
-If logging is enabled then the log file is located in the LibreOffice `user` directory. The log file name is determined by [log_name](./pyproject.toml#log_name) token value.
+If logging is enabled then the log file is located in the LibreOffice `user` folder. The log file name is determined by [log_name](./pyproject.toml#log_name) token value.
 
 When the extension loads it adds the log file location into a custom environment variable.
 
@@ -84,6 +84,11 @@ There is an intermediate step. Before the extension is built the `build` folder 
 The `build` folder is excluded in `.gitignore` and therefore the [build_dir](./pyproject.toml#build_dir) config value should not be changed unless the `.gitignore` file is also updated.
 
 The contents in the `build` folder are zipped into the extension file. The extension file is placed in the `tmp_dist` folder.
+
+There are other build options that are available for debugging purposes. Run `python -m make build --help` will show the available options.
+
+- See Also: [build folder](./Project-Folders#build)
+- See Also: [dist folder](./Project-Folders#tmp_dist)
 
 </details>
 
@@ -226,11 +231,35 @@ Note that the `Config` class is a singleton and only one instance of the class i
 
 Yes. The default template extension can be installed.
 
-If your run this repository in a Codespace and run `python -m make build` on the command line it will build the extension in the `tmp_dist` directory. By default the `verr` and `typing-extensions` packages will be included. This is just for demonstration purposes and these packages can be removed from your extension.
+If your run this repository in a Codespace and run `python -m make build` on the command line it will build the extension in the `tmp_dist` folder. By default the `verr` and `typing-extensions` packages will be included. This is just for demonstration purposes and these packages can be removed from your extension.
 
 The extension can then be installed by using the `Extension Manager` in LibreOffice.
 
 The location that the extension is save in during build is determined by the [#dist_dir](./pyproject.toml#dist_dir) setting.
+
+</details>
+
+<details>
+<summary><a id="how-lo-update-ext">How does LibreOffice know how to update my extension?</a></summary>
+
+[![permalink]](#user-content-how-lo-update-ext)
+
+Once the [dist_dir](pyproject.toml#dist_dir) config value is set to something like `dist` then your extension will be included in your source code when you build your extension.
+
+The `update.xml` file is automatically generated when the extension is built. The `update.xml` file is placed in the [dist](./Project-Folders#tmp_dist) folder along with the extension. Your extension will include a link to the `update.xml` file in the `description.xml` file.
+
+The `update.xml` contains version information and a link to your extension. The `update.xml` file is used by LibreOffice to check for updates.
+
+See `description/update-information` in the the contents of the `description.xml` in the [build](./Project-Folders#build) folder for a reference.
+
+Configuration settings used to set update information.
+
+- [dist_dir](./pyproject.toml#dist_dir)
+- [update_url_xml](pyproject.toml#update_url_oxt)
+- [update_url_xml](pyproject.toml#update_url_oxt)
+- [update_file](pyproject.toml#update_file)
+
+The name of the `update.xml` file is determined by the [update_file](pyproject.toml#update_file) config value.
 
 </details>
 
