@@ -47,7 +47,7 @@ See Also: [zip_preinstall_pure](#zip_preinstall_pure)
 The key value paris in this sections are part of the configuration used in the build process.
 Not ony are these values configuration values they can be used in various files, such as `txt, xml, xcu` files as placeholders. When used has placeholders a prefix and a suffix of `___` must be used.
 
-For example the file contains the `otx/LICENSE-en.txt` starts with several placeholders.
+For example the file contains the `oxt/LICENSE-en.txt` starts with several placeholders.
 At build time the placeholders are replaced with values from `[tool.oxt.token]`.
 In code these tokes are managed by `src/processing/token.py`.
 
@@ -96,7 +96,7 @@ For example, `lo_identifier= "org.openoffice.extensions.ooopip"` and `lo_impleme
 
 The English display name of your extension.
 
-This is used in `otx/description.xml` as a placeholder.
+This is used in `oxt/description.xml` as a placeholder.
 
 ```xml
 <display-name>
@@ -113,7 +113,7 @@ For example to add a french display name add the following to `[tool.oxt.token]`
 display_name_fr = "Modèle Pip Python LibreOffice"
 ```
 
-Update the `otx/description.xml` to include the new display name.
+Update the `oxt/description.xml` to include the new display name.
 
 ```xml
 <display-name>
@@ -146,7 +146,7 @@ Add the token placeholder to `oxt/pkg-desc/descr-fr.txt`.
 ___description_fr___
 ```
 
-Update the `otx/description.xml` to include the new description.
+Update the `oxt/description.xml` to include the new description.
 
 ```xml
 <extension-description>
@@ -161,7 +161,7 @@ See Also Element [/description/extension-description](https://wiki.openoffice.or
 
 The English publisher of your extension.
 
-This is used in `otx/description.xml` as a placeholder.
+This is used in `oxt/description.xml` as a placeholder.
 
 ```xml
 <publisher>
@@ -178,7 +178,7 @@ For example to add a french publish add the following to `[tool.oxt.token]`.
 publisher_fr = "AmourSpirit"
 ```
 
-Update the `otx/description.xml` to include the new publisher name.
+Update the `oxt/description.xml` to include the new publisher name.
 
 ```xml
 <publisher>
@@ -194,7 +194,7 @@ See Also Element [/description/publisher](https://wiki.openoffice.org/wiki/Docum
 
 This is the url to the extension update XML file. This is the update file url that LibreOffice uses to check for updates.
 
-Used in `otx/description.xml` as a placeholder.
+Used in `oxt/description.xml` as a placeholder.
 
 ```xml
 <update-information>
@@ -204,7 +204,7 @@ Used in `otx/description.xml` as a placeholder.
 
 ##### update_url_oxt
 
-This is the url to the extension update OTX file. This is the file that LibreOffice downloads when updating the extension.
+This is the url to the extension update OXT file. This is the file that LibreOffice downloads when updating the extension.
 
 Used in `src/ext.update.xml` as a placeholder.
 
@@ -311,7 +311,7 @@ Because pip installs can be very verbose it is recommended to set this value to 
 
 ##### oxt_name
 
-This is the name of the compiled OTX file. The default is `OooPip` and should be changed to suite your project. After building the extension the OTX file will be located in the directory set by the [dist_dir](#dist_dir) value.
+This is the name of the compiled OXT file. The default is `OooPip` and should be changed to suite your project. After building the extension the OXT file will be located in the directory set by the [dist_dir](#dist_dir) value.
 
 
 ##### pip_wheel_url

@@ -13,28 +13,37 @@ See Also: [How do I build my extension?](./FAQ#user-content-how-to-build)
 
 ### Folders
 
-#### src
+#### Source Folders
+
+##### src
 
 The `./src` folder is where the source code for building the extension is located.
+Generally speaking it will not be necessary to modify the contents of this folder.
 
-#### oxt
+##### oxt
 
 The `./oxt` folder is the extension source code.
+When the extension is built the modified output of this folder is placed in the [build](#build) folder and the contents of the [build](#build) folder is packaged into the [dist](#tmp_dist) folder.
 
-#### build
+If your are doing extras for your extension then this is generally where you will be working.
 
-The `./build` folder is where the extension is built to by default.
+#### Generated Folders
 
-The `./build` folder is not tracked by git.
+##### build
 
-The `./build` folder is created/replaced when the extension is built.
+- `./build` folder is where the extension is built to by default.
+- `./build` folder is not tracked by git.
+- `./build` folder is created/replaced when the extension is built.
+- `./build` can be changed by modifying the [build_dir](./pyproject.toml#build_dir) config value.
 
-The `./build` can be changed by modifying the [build_dir](./pyproject.toml#build_dir) config value.
+##### dist
 
-#### tmp_dist
-
-The `./tmp_dist` folder is where the extension is packaged to by default.
+By default this folder is named `./tmp_dist`.
 The name of this folder is set in the [dist_dir](pyproject.toml#dist_dir) configuration setting.
 The `./tmp_dist` folder is excluded in `.gitignore` and therefore the [dist_dir](pyproject.toml#dist_dir) configuration setting should not be changed to something like `dist_dir = "dist"`.
 
-When the the extension is built the output will be placed in this folder.
+When the the extension is built the outputted extension (`.oxt`) and update file will be placed in this folder.
+
+### Other Files and Folders
+
+Other files and folders are from project setup and the [Live LibreOffice Python](https://github.com/Amourspirit/live-libreoffice-python) project that this project was generated from.
