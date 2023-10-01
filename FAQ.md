@@ -281,4 +281,46 @@ The name of the `update.xml` file is determined by the [update_file](pyproject.t
 
 </details>
 
+## Source Code
+
+### OXT
+
+Questions related to the `./oxt` folder.
+
+</details>
+
+<details>
+<summary><a id="pythonpath-needed">Is pythonpath necessary?</a></summary>
+
+[![permalink]](#user-content-pythonpath-needed)
+
+No. the `./otx/pythonpath` folder is not necessary. It is included for demonstration purposes.
+
+For test purposed you can build and install your extension into LibreOffice. Then from the [APSO](https://extensions.libreoffice.org/en/extensions/show/apso-alternative-script-organizer-for-python) Macro Organizer you can start the console and import your python packages.
+
+```python
+APSO python console [LibreOffice]
+>>> import pip_hello_world
+>>> pip_hello_world.hello_world()
+Hello World!
+```
+
+The `./otx/pythonpath` folder is added to the `sys.path` by LibreOffice automatically if it exist when the extension is loaded. This allows you to import python packages that are located in the `./otx/pythonpath` folder.
+
+If you need custom python that is available to LibreOffice at runtime then you can add your custom python packages to the `./otx/pythonpath` folder.
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="rename-lo-pip-folder">Can I rename "___lo_pip___" folder?</a></summary>
+
+[![permalink]](#user-content-rename-lo-pip-folder)
+
+No. This folder is specially name and should not be renamed.
+During the build process the `___lo_pip___` folder is renamed to the value set in [lo_pip](./pyproject.toml#lo_pip). It is essential that [lo_pip](./pyproject.toml#lo_pip) value be set to something unique for your extension. This is to prevent conflicts with other extensions that are generated from same template.
+
+</details>
+
 [permalink]: https://user-images.githubusercontent.com/4193389/271795513-7155e6fa-e5aa-46c5-8023-77fbf80a3e4b.svg

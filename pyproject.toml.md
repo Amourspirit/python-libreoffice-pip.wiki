@@ -67,7 +67,8 @@ Token values can contain other tokens. For example `update_url_oxt` value contai
 
 During build other tokens are available. This is a list of other tokens loaded by `src/processing/token.py`.
 
-- `authors` set in `[tool.poetry]`
+- `authors` set in `[tool.poetry]`, comma separated string of authors
+- `contributors` set in `[tool.poetry]`, new line separated string of contributors. Same as `authors` but with new line separators.
 - `license` set in `[tool.poetry]`
 - `version` set in `[tool.poetry]`
 - `dist_dir` set in `[tool.oxt.config]`
