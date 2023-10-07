@@ -158,6 +158,10 @@ Update the `oxt/description.xml` to include the new description.
 
 See Also Element [/description/extension-description](https://wiki.openoffice.org/wiki/Documentation/DevGuide/Extensions/Description_of_XML_Elements#Element_.2Fdescription.2Fextension-description) on OpenOffice Wiki.
 
+##### publisher_url
+
+The Url to the publisher of your extension. This is often the url to your GitHub profile.
+
 ##### publisher_en_us
 
 The English publisher of your extension.
@@ -215,9 +219,19 @@ Used in `src/ext.update.xml` as a placeholder.
 </update-download>
 ```
 
+##### test_internet_url
+
+This is the url used to test for internet connection. The default is `https://duckduckgo.com` and does not require changing. If this value is omitted then the extension will always fail internet connection test and will no install requirements.
+
 ##### url_pip
 
 This the url to `get-pip.py`. This link us used by the extension to download `get-pip.py` and install pip if it is not already installed. With the exception of [Flatpak](https://www.flatpak.org/). Flatpak does not allow the extension to download `get-pip.py` and install pip. So instead the extension installs pip using a wheel (zip) file that is download from `pip_wheel_url` set in configuration setting.
+
+##### pip_wheel_url
+
+This is the url where pip can be downloaded as a wheel (zip) file. This is used by the extension to install pip on Flatpak. Flatpak does not allow the extension to download `get-pip.py` and install pip. So instead the extension installs pip using a wheel (zip) file that is download from [pip_wheel_url](#pip_wheel_url).
+
+This value does not require being updated. When pip is installed via its wheel file then `pip install --upgrade --force-reinstall pip` is used to upgrade pip to the latest version.
 
 ##### log_file
 
@@ -236,6 +250,12 @@ The log level used by Logger. Valid values are `NONE`, `DEBUG`, `INFO`, `WARNING
 ##### log_format
 
 The format string used by the logger. See [LogRecord attributes](https://docs.python.org/3/library/logging.html#logrecord-attributes) for a list of attributes that can be used in the format string.
+
+##### log_pip_installs
+
+If logging is turned on and this value is set to `true` then pip installs will be logged the the log file. The default is `false`.
+
+Because pip installs can be very verbose it is recommended to set this value to `false` for production extensions.
 
 ##### lo_pip
 
@@ -274,6 +294,18 @@ LiberOffice Windows platform install for 32 bit and 64 bit will look like the fo
 
 `windows_x86_64` was found in [core/configure.ac](https://github.com/LibreOffice/core/blob/master/configure.ac) source file. Search the source file for `PLATFORMID` to find other possible platform values.
 
+##### show_progress
+
+Determines if a progress bar is shown during installs. The default is `true`. If set to `false` then no progress window is shown during pip installs.
+This is usually a terminal window that show progress is taking place.
+
+In some cases your pip requirements (depends on requirements) may take several minutes to install. When you have a long running pip install it is recommended to set `show_progress = true` to prevent the user from thinking the extension has locked up LibreOffice.
+
+The progress window currently works on Windows, Mac and Linux. The progress window does not current work with Flatpak, Snap or AppImage so,  `show_progress = true` is ignored in those.
+It is always good to include in your documentation if the extension may take some time to install.
+
+If your not sure about this setting then leave it at the default value of `true`.
+
 ### [tool.oxt.config]
 
 This is the section that contains configuration values used by the build process. In the build process tokens are loaded before configuration values. So configuration values can contain tokens from [[tool.oxt.token]](#tooloxttoken).
@@ -304,22 +336,10 @@ The [update_url_xml](#update_url_xml) and [update_url_oxt](#update_url_oxt) toke
 
 If this value is set to `true` then the extension will attempt to install [wheel](https://pypi.org/project/wheel/) via `pip install wheel`. The default is `true`. If your project does not use wheel to install its pip requirements (which will be most cases) then set this value to `false`.
 
-##### log_pip_installs
-
-If logging is turned on and this value is set to `true` then pip installs will be logged the the log file. The default is `false`.
-
-Because pip installs can be very verbose it is recommended to set this value to `false` for production extensions.
-
 ##### oxt_name
 
 This is the name of the compiled OXT file. The default is `OooPip` and should be changed to suite your project. After building the extension the OXT file will be located in the directory set by the [dist_dir](#dist_dir) value.
 
-
-##### pip_wheel_url
-
-This is the url where pip can be downloaded as a wheel (zip) file. This is used by the extension to install pip on Flatpak. Flatpak does not allow the extension to download `get-pip.py` and install pip. So instead the extension installs pip using a wheel (zip) file that is download from [pip_wheel_url](#pip_wheel_url).
-
-This value does not require being updated. When pip is installed via its wheel file then `pip install --upgrade --force-reinstall pip` is used to upgrade pip to the latest version.
 
 ##### py_pkg_dir
 
@@ -365,10 +385,6 @@ This setting is for special case and should not be used in most cases. If you ar
 When this setting is used its output zip file is determined by [py_pkg_dir](#py_pkg_dir).
 
 See Also: [py_pkg_dir](#py_pkg_dir), [py_pkg_files](#py_pkg_files)
-
-##### test_internet_url
-
-This is the url used to test for internet connection. The default is `https://duckduckgo.com` and does not require changing. If this value is omitted then the extension will always fail internet connection test and will no install requirements.
 
 ##### token_file_ext
 
