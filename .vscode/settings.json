@@ -17,5 +17,7 @@
         "pyproject",
         "pythonpath",
         "verr"
-    ]
+    ],
+    "markdown-preview-enhanced.usePandocParser": false,
+    "markdown-preview-enhanced.liveUpdate": true
 }

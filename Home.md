@@ -19,3 +19,5 @@ Tested on the following:
 - Linux Snap installed LibreOffice
 - Linux Flatpak installed LibreOffice
 - Linux AppImage LibreOffice
+
+For a working example see [LibreOffice Extension - OooDev GUI Automation for Windows](https://github.com/Amourspirit/ooodev-gui-win-ext)

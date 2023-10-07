@@ -13,7 +13,7 @@ If the required package versions are not installed then the extension will insta
 
 After initial install the extension will not slow down LibreOffice.
 
-**Note:** Because some python packages take some time to install it is recommended that you test your extension and let your users know if the install process will take some time.
+**Note:** Because some python packages take some time to install it is recommended that you test your extension and let your users know if the install process will take some time  set the [show_progress](./pyproject.toml#show_progress) config value to `True`.
 
 </details>
 
@@ -110,136 +110,6 @@ There are other build options that are available for debugging purposes. Run `py
 
 </details>
 
-
-## PYPROJECT.TOML
-
-<details>
-<summary><a id="add-new-token-value">How do I add new Tokens for my project?</a></summary>
-
-[![permalink]](#user-content-add-new-token-value)
-
-Tokens are only available during the build process.
-
-[Tokens](./pyproject.toml#tooloxttoken) can be added by simply adding in a key value pair to the `pyproject.toml` file. The key is the name of the token and the value is the token itself.
-
-```toml
-[tool.oxt.token]
-my_token = "some_value
-```
-
-When tokens are read in then are stored in a dictionary and each token key is modified to have `___` appended and prepended to the token key. This is to make it easier to use tokens in code.
-
-During the build process the tokens are replaced with their values. The files that are automatically processed are determined by the config value [token_file_ext](./pyproject.toml#token_file_ext)
-
-To use your token value in a file you can use the following syntax:
-
-```txt
-___my_token___
-```
-
-The token can then be accessed in the code by using the `get_token()` method.
-
-```python
-from .processing.token import Token
-# other code
-
-token = Token()
-print(token.get_token("my_token")
-```
-
-</details>
-
-<details>
-<summary><a id="add-new-config-value">How can I add a new config value that can be accessed by the extension?</a></summary>
-
-[![permalink]](#user-content-add-new-config-value)
-
-This is a multi step process.
-
-1. Add the new config value to the `pyproject.toml` file.
-2. Add the new config value to the `JsonConfig` class.
-3. Add the new config value to the `Config` class.
-
-**Step 1:** Add the new config value to the `pyproject.toml` file.
-
-Add your config value to the `pyproject.toml` file under the [[tool.oxt.config]](./pyproject.toml#tooloxtconfig) section. The key is the name of the config value and the value is the default value.
-
-```toml
-[tool.oxt.config]
-my_config = "some_value"
-```
-
-**Step 2:** Add the new config value to the `JsonConfig` class.
-
-The `JsonConfig` class is found in the `src\processing\json_config.py` file.
-
-The `JsonConfig` class is responsible for reading and updating the `config.json` file. The `config.json` file is used by the extension to get the config values.
-
-Add your config value to the `src\processing\json_config.py` file under the `__init__` method. The key is the name of the config value and the value is the default value.
-
-```python
-def __init__(self) -> None:
-    token = Token()
-    self._config = Config()
-    cfg = toml.load(self._config.toml_path)
-    # other code ...
-    try:
-        self._my_config = str(cfg["tool"]["oxt"]["config"]["my_config"])
-    except Exception:
-        self._my_config = ""
-```
-
-In the `update_json_config()` method add the new config value to the `json_config()` method.
-
-```python
-def update_json_config(self, json_config_path: Path) -> None:
-    """Read and updates the config.json file."""
-    with open(json_config_path, "r") as f:
-        json_config = json.load(f)
-    token = Token()
-    # other code ...
-    json_config["my_config"] = self._my_config
-    
-    with open(json_config_path, "w") as f:
-        json.dump(json_config, f, indent=4)
-```
-
-**Step 3:** Add the new config value to the `Config` class.
-
-The `Config` class if found in the `oxt\___lo_pip___\config.py` file.
-
-The `Config` class automatically reads the `config.json` file that was updated by the `JsonConfig` class. The `Config` class is used by the extension to get the config values.
-
-Add your config value to the `Config` class under the `__init__` method.
-
-```python
-def __init__(self, **kwargs):
-    # other code ...
-    self._my_config = str(kwargs["my_config"])
-```
-
-Add a property for the new config value.
-
-```python
-@property
-def my_config(self) -> str:
-    """Returns my config value."""
-    return self._my_config
-```
-
-Now your new config value can be accessed by the extension.
-
-```python
-from .config import Config
-# other code ...
-config = Config()
-self._logger.info(config.my_config)
-```
-
-Note that the `Config` class is a singleton and only one instance of the class is created. This is done to prevent the `config.json` file from being read multiple times.
-
-</details>
-
 ## Extension
 
 <details>
@@ -283,6 +153,193 @@ The name of the `update.xml` file is determined by the [update_file](pyproject.t
 
 ## Source Code
 
+### Tokens
+
+<details>
+<summary><a id="what-are-tokens">What are tokens?</a></summary>
+
+[![permalink]](#user-content-what-are-tokens)
+
+Tokens are set in the [tool.oxt.token](./pyproject.toml#tooloxttoken) of the [pyproject.toml](./pyproject.toml) file.
+
+Tokens are just more configuration settings that can also be used in your source code. Mainly in `xml, and text` files. The file extension that are automatically processed are determined by the config value [token_file_ext](./pyproject.toml#token_file_ext).
+
+Tokens are also used in `oxt\py_runner.py` to replace various values during build.
+
+Tokens are replaced during the build process. In the process file the token name will have a prefix and a suffix of `___`.
+
+</details>
+
+<details>
+<summary><a id="add-new-token-value">How do I add new Tokens for my project?</a></summary>
+
+[![permalink]](#user-content-add-new-token-value)
+
+Token replacement takes place during the build process.
+
+[Tokens](./pyproject.toml#tooloxttoken) can be added by simply adding in a key value pair to the [pyproject.toml](./pyproject.toml) file. The key is the name of the token and the value is the token itself.
+
+```toml
+[tool.oxt.token]
+my_token = "some_value"
+```
+
+When tokens are read in then are stored in a dictionary and each token key is modified to have `___` appended and prepended to the token key. This is to make it easier to use tokens in code.
+
+During the build process the tokens are replaced with their values. The files that are automatically processed are determined by the config value [token_file_ext](./pyproject.toml#token_file_ext)
+
+To use your token value in a file you can use the following syntax:
+
+```txt
+___my_token___
+```
+
+The token can then be accessed in the code by using the `get_token()` method.
+
+```python
+from .processing.token import Token
+# other code
+
+token = Token()
+print(token.get_token("my_token")
+```
+
+</details>
+
+### Config
+
+There are two types of configuration files in the extension `otx/___lo_pip__/config.json` and `oxt\config\config.xcs`.
+
+During build `config.json` will have values written in from the [pyproject.toml](./pyproject.toml) file. This is managed by `src\processing\json_config.py`.
+During build `config.xcs` will have values written in from the [pyproject.toml](./pyproject.toml) file. This is done by token replacement.
+
+#### Config.json
+
+<details>
+<summary><a id="access-config-in-code">How do I access the config values in code?</a></summary>
+
+[![permalink]](#user-content-access-config-in-code)
+
+The `config.json` file is automatically generated during build. The `config.json` file is read by the singleton `BasicConfig` class to get the config values. However it is recommended that you use the `Config` class to access the config values. All of the config values are available in the singleton `Config` class as properties.
+
+Because the `Config` class is a singleton it is only created once. Each time `Config()` is called it will always return the same instance of the `Config` class. The same is true for the `BasicConfig` class.
+
+```python
+from .config import Config
+# other code ...
+config = Config()
+self._logger.info(config.lo_identifier)
+```
+
+The `BasicConfig` class is found in `oxt\___lo_pip___\basic_config.py`.
+The `Config` class is found in `oxt\___lo_pip___\config.py`.
+
+</details>
+
+<details>
+<summary><a id="add-new-config-value">How can I add a new config value that can be accessed by the extension?</a></summary>
+
+[![permalink]](#user-content-add-new-config-value)
+
+This is a multi step process.
+
+1. Add the new config value to the [pyproject.toml](./pyproject.toml) file.
+2. Add the new config value to the `JsonConfig` class.
+3. Add the new config value to the `BasicConfig` class.
+4. Add the new config value to the `Config` class.
+
+**Step 1:** Add the new config value to the [pyproject.toml](./pyproject.toml) file.
+
+Add your config value to the [pyproject.toml](./pyproject.toml) file under the [[tool.oxt.config]](./pyproject.toml#tooloxtconfig) section. The key is the name of the config value and the value is the default value.
+
+```toml
+[tool.oxt.config]
+my_config = "some_value"
+```
+
+**Step 2:** Add the new config value to the `JsonConfig` class.
+
+The `JsonConfig` class is found in the `src\processing\json_config.py` file.
+
+The `JsonConfig` class is responsible for reading and updating the `config.json` file during build. The `config.json` file is used by `BasicConfig` class to get the config values.
+
+Add your config value to the `src\processing\json_config.py` file under the `__init__` method. The key is the name of the config value and the value is the default value.
+
+```python
+def __init__(self) -> None:
+    token = Token()
+    self._config = Config()
+    cfg = toml.load(self._config.toml_path)
+    # other code ...
+    try:
+        self._my_config = str(cfg["tool"]["oxt"]["config"]["my_config"])
+    except Exception:
+        self._my_config = ""
+```
+
+In the `update_json_config()` method add the new config value to the `json_config()` method.
+
+```python
+def update_json_config(self, json_config_path: Path) -> None:
+    """Read and updates the config.json file."""
+    with open(json_config_path, "r") as f:
+        json_config = json.load(f)
+    token = Token()
+    # other code ...
+    json_config["my_config"] = self._my_config
+    
+    with open(json_config_path, "w") as f:
+        json.dump(json_config, f, indent=4)
+```
+
+**Step 3:** Add the new config value to the `BasicConfig` class.
+
+The `BasicConfig` class if found in the `oxt\___lo_pip___\basic_config.py` file.
+
+The `BasicConfig` class automatically reads the `config.json` file that was updated by the `JsonConfig` class. The `BasicConfig` class is used by the extension to get the config values.
+
+Add your config value to the `BasicConfig` class under the `__init__` method.
+
+```python
+def __init__(self, **kwargs):
+    # other code ...
+    self._my_config = str(kwargs["my_config"])
+```
+
+Add a property for the new config value.
+
+```python
+@property
+def my_config(self) -> str:
+    """Returns my config value."""
+    return self._my_config
+```
+
+**Step 4:** Add the new config value to the `Config` class.
+
+Optionally add property to `Config` class. This is not required but is recommended. The `Config` class already loads `BasicConfig` and the `Config` and it can be access via the `basic_config` property.
+
+The `Config` class if found in the `oxt\___lo_pip___\config.py` file.
+
+```python
+@property
+def my_config(self) -> str:
+    """Returns my config value."""
+    return self.basic_config.my_config
+```
+Now your new config value can be accessed by the extension.
+
+```python
+from .config import Config
+# other code ...
+config = Config()
+self._logger.info(config.my_config)
+```
+
+Note that the `Config` class is a singleton and only one instance of the class is created. This is done to prevent the `config.json` file from being read multiple times.
+
+</details>
+
 ### OXT
 
 Questions related to the `./oxt` folder.
@@ -313,6 +370,8 @@ If you need custom python that is available to LibreOffice at runtime then you c
 
 </details>
 
+### \_\_\_lo_pip\_\_\_ Folder
+
 <details>
 <summary><a id="rename-lo-pip-folder">Can I rename "___lo_pip___" folder?</a></summary>
 
@@ -320,6 +379,52 @@ If you need custom python that is available to LibreOffice at runtime then you c
 
 No. This folder is specially name and should not be renamed.
 During the build process the `___lo_pip___` folder is renamed to the value set in [lo_pip](./pyproject.toml#lo_pip). It is essential that [lo_pip](./pyproject.toml#lo_pip) value be set to something unique for your extension. This is to prevent conflicts with other extensions that are generated from same template.
+
+</details>
+
+<details>
+<summary><a id="lo-pip-add-class-folder">Can I add new classes to the "___lo_pip___" folder?</a></summary>
+
+[![permalink]](#user-content-lo-pip-add-class-folder)
+
+Yes. You can add new classes to the `___lo_pip___` folder. However this folder will be renamed during the build process. For this reason all your import statements for you class need to be relative imports.
+
+```python
+from .my_class import MyClass
+```
+
+</details>
+
+<details>
+<summary><a id="lo-pip-in-macros">Are the "___lo_pip___" classes available to macros?</a></summary>
+
+[![permalink]](#user-content-lo-pip-in-macros)
+
+No. The `___lo_pip___` folder is treated as a separate module. This module is unloaded after the extension is loaded. If for some reason you need to access the `___lo_pip___` folder from a macro then make the following changes to `oxt/py_runner.py`.
+
+Comment out `self._remove_py_req_pkgs_from_sys_path()` at the end of the `execute()` method.
+
+```python
+def execute(self, *args):
+    try:
+        # other code
+    finally:
+        self._remove_local_path_from_sys_path()
+        # self._remove_py_req_pkgs_from_sys_path()
+        self._log_ex_time(start_time)
+```
+
+Comment out `del sys.modules["___lo_pip___"]` in the `__del__()` method.
+
+```python
+def __del__(self):
+    if self._added_packaging:
+       if "packaging" in sys.modules:
+            # clean up by removing the packaging module from sys.modules
+            del sys.modules["packaging"]
+    # if "___lo_pip___" in sys.modules:
+        # del sys.modules["___lo_pip___"]
+```
 
 </details>
 
