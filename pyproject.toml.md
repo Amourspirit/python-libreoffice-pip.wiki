@@ -261,6 +261,8 @@ Because pip installs can be very verbose it is recommended to set this value to 
 
 Determine if the logger will also log to the console. The default is `false`.
 
+This setting is mainly for debugging and development and should be set to `false` for production extensions.
+
 Is set to `true` then the logger will add a console handler and log to the console.
 
 The output can be see when a APSO Console window is open.

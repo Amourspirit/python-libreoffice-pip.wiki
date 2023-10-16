@@ -33,6 +33,16 @@ When the extension is built the modified output of this folder is placed in the 
 
 If your are doing extras for your extension then this is generally where you will be working.
 
+The `./oxt/___lo__pip___` folder contains the module that is used to install python packages into the extension. This folder is renamed to the value of [lo_pip](./pyproject.toml#lo_pip) when the extension is built. Do not rename this folder manually.
+
+The `./oxt/config` folder contains the configuration files for the extension. These files are automatically updated by the build process and do not need to be modified.
+
+The `./otx/icons` folder contains icons for your extension. Replace the icons in this folder with your own icons.
+
+The `./otx/pythonpath` folder contains the python code for your extension. If you have no python code then this folder should be deleted.
+
+The `./oxt/resource` folder contains the various language files for the extension.
+
 #### Generated Folders
 
 ##### build
@@ -40,7 +50,7 @@ If your are doing extras for your extension then this is generally where you wil
 - `./build` folder is where the extension is built to by default.
 - `./build` folder is not tracked by git.
 - `./build` folder is created/replaced when the extension is built.
-- `./build` can be changed by modifying the [build_dir](./pyproject.toml#build_dir) config value.
+- `./build` location can be changed by modifying the [build_dir](./pyproject.toml#build_dir) config value.
 
 ##### dist
 
