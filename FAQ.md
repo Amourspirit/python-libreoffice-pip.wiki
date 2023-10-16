@@ -22,6 +22,8 @@ After initial install the extension will not slow down LibreOffice.
 
 [![permalink]](#user-content-where-log-file)
 
+The Log file location is available in the options. See [Options Dialog](./Options-Dialog) for more information.
+
 If logging is enabled then the log file is located in the LibreOffice `user` folder. The log file name is determined by [log_name](./pyproject.toml#log_name) token value.
 
 When the extension loads it adds the log file location into a custom environment variable.
@@ -39,8 +41,6 @@ For example if the [lo_identifier](pyproject.toml#lo_identifier) token value is 
 This environment variable can be accessed by python code. In the following example the [APSO](https://extensions.libreoffice.org/en/extensions/show/apso-alternative-script-organizer-for-python) extension is used to access the environment variable.
 
 ```python
-
-```python
 >>> import os
 >>> os.environ["ORG_OPENOFFICE_EXTENSIONS_OOOPIP_LOG_FILE"]
 'C:\\Users\\user\\AppData\\Roaming\\LibreOffice\\4\\user\\pip_install.log'
@@ -56,6 +56,8 @@ The environment variable and how to access it can be shared in your readme for y
 [![permalink]](#user-content-turn-off-logging)
 
 Yes. Logging can be turned off by setting [log_file](./pyproject.toml#log_file) to an empty string. This will prevent a log file from being created.
+
+Logging can also be turned off in the options for the extension. See [Options Dialog](./Options-Dialog) for more information.
 
 ```toml
 [tool.oxt.token]
@@ -401,31 +403,12 @@ from .my_class import MyClass
 
 [![permalink]](#user-content-lo-pip-in-macros)
 
-No. The `___lo_pip___` folder is treated as a separate module. This module is unloaded after the extension is loaded. If for some reason you need to access the `___lo_pip___` folder from a macro then make the following changes to `oxt/py_runner.py`.
+Yes. The `___lo_pip___` folder is treated as a separate module. This module is unloaded after the extension is loaded to not waist memory; However, the module is still available via `import ___lo_pip___` whereas `___lo_pip___` is the value of [lo_pip](./pyproject.toml#lo_pip).
+
 
 Comment out `self._remove_py_req_pkgs_from_sys_path()` at the end of the `execute()` method.
 
-```python
-def execute(self, *args):
-    try:
-        # other code
-    finally:
-        self._remove_local_path_from_sys_path()
-        # self._remove_py_req_pkgs_from_sys_path()
-        self._log_ex_time(start_time)
-```
-
 Comment out `del sys.modules["___lo_pip___"]` in the `__del__()` method.
-
-```python
-def __del__(self):
-    if self._added_packaging:
-       if "packaging" in sys.modules:
-            # clean up by removing the packaging module from sys.modules
-            del sys.modules["packaging"]
-    # if "___lo_pip___" in sys.modules:
-        # del sys.modules["___lo_pip___"]
-```
 
 </details>
 
