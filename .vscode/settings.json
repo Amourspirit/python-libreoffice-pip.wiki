@@ -16,6 +16,7 @@
         "preinstall",
         "pyproject",
         "pythonpath",
+        "soffice",
         "verr"
     ],
     "markdown-preview-enhanced.usePandocParser": false,

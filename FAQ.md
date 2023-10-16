@@ -317,7 +317,7 @@ def my_config(self) -> str:
 
 **Step 4:** Add the new config value to the `Config` class.
 
-Optionally add property to `Config` class. This is not required but is recommended. The `Config` class already loads `BasicConfig` and the `Config` and it can be access via the `basic_config` property.
+Optionally add property to `Config` class. This is not required but is recommended. The `Config` class already loads `BasicConfig` and it can be access via the `basic_config` property.
 
 The `Config` class if found in the `oxt\___lo_pip___\config.py` file.
 
@@ -327,6 +327,7 @@ def my_config(self) -> str:
     """Returns my config value."""
     return self.basic_config.my_config
 ```
+
 Now your new config value can be accessed by the extension.
 
 ```python

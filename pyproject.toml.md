@@ -257,6 +257,23 @@ If logging is turned on and this value is set to `true` then pip installs will b
 
 Because pip installs can be very verbose it is recommended to set this value to `false` for production extensions.
 
+##### log_add_console
+
+Determine if the logger will also log to the console. The default is `false`.
+
+Is set to `true` then the logger will add a console handler and log to the console.
+
+The output can be see when a APSO Console window is open.
+Also, on Linux and in the Development Container,  the output can be seen when LibreOffice is started from the terminal.
+
+Example starting LibreOffice Writer from the terminal in the Development Container or Linux terminal:
+
+```sh
+soffice --writer &
+```
+
+On Windows LibreOffice can be launched from `soffice.com` to start LibreOffice with a terminal window. Usually found in `C:\Program Files\LibreOffice\program`.
+
 ##### lo_pip
 
 This is the name that the `oxt/___lo_pip___` directory is renamed to during the build process. This is the directory that contains the pip files that are copied into the extension.
@@ -294,10 +311,19 @@ LiberOffice Windows platform install for 32 bit and 64 bit will look like the fo
 
 `windows_x86_64` was found in [core/configure.ac](https://github.com/LibreOffice/core/blob/master/configure.ac) source file. Search the source file for `PLATFORMID` to find other possible platform values.
 
+##### startup_event
+
+The LibreOffice Event that starts the extension. The default is `OnStartApp`. This is the event that the extension will be loaded and started. Can be `OnStartApp` or `onFirstVisibleTask`.
+
+See Also: [List of Supported Events](https://wiki.openoffice.org/wiki/Documentation/DevGuide/WritingUNO/Jobs/List_of_Supported_Events) on OpenOffice Wiki.
+
 ##### show_progress
 
-Determines if a progress bar is shown during installs. The default is `true`. If set to `false` then no progress window is shown during pip installs.
-This is usually a terminal window that show progress is taking place.
+Determines if a progress bar is shown during installs. The default is `true`. If set to `false` then no progress window is shown during pip installs. [delay_startup](#delay_startup) affects how the progress window is shown.
+
+If `delay_startup = false` then the progress window will be via the terminal window. However, this does not work for Flatpak, Snap or AppImage on Linux.
+
+If `delay_startup = true` then the progress window will be show via GUI window dialog's. This works on all platforms.
 
 In some cases your pip requirements (depends on requirements) may take several minutes to install. When you have a long running pip install it is recommended to set `show_progress = true` to prevent the user from thinking the extension has locked up LibreOffice.
 
@@ -305,6 +331,15 @@ The progress window currently works on Windows, Mac and Linux. The progress wind
 It is always good to include in your documentation if the extension may take some time to install.
 
 If your not sure about this setting then leave it at the default value of `true`.
+
+##### delay_startup
+
+Determines if startup is delayed until LibreOffice Gui Window is visible. The default is `true`. If set to `false` then the extension will start as soon as [startup_event](#startup_event) takes place. Without delayed startup there will be no GUI dialogs to indicate that the pip packages are being installed. It is recommended to leave this value at the default of `true`.
+
+If `delay_startup = false` then all pip installs are done before the LibreOffice Window is displayed.
+If `delay_startup = true` then the GUI Window is first displayed and all pip installs are done on a separate thread so the GUI Window is not blocked.
+
+If `show_progress = true` and `delay_startup = false` then the progress window will be via the terminal window. This does not work for Flatpak, Snap or AppImage on Linux.
 
 ### [tool.oxt.config]
 
@@ -408,3 +443,27 @@ This is the name given to the `src/ext.update.xml` when it is copied into the [d
 When packages are included in [[tool.oxt.preinstall.pure]](#tooloxtpreinstallpure) they are downloaded via pip and copied into the extension. If `zip_preinstall_pure=true` then during build the downloaded packages are zipped into a zip file named `pure.zip` that is copied into the root of the extension. The extension will add `pure.zip` to the python `sys.path`.
 
 If `zip_preinstall_pure=false` then the downloaded files are copied into `pythonpath` in the root of the extension. LibreOffice automatically adds `pythonpath` into `sys.path`.
+
+##### window_timeout
+
+This is the timeout value in seconds used when [delay_startup](#delay_startup) is set to `true`. The default is `5`. If the LibreOffice GUI Window is no available before the timeout then the extension will go ahead and install pip package without anyways; However, if [show_progress](#show_progress) is `true` then will be terminal windows displayed to indicate install progress.
+
+##### dialog_desktop_owned
+
+When [show_progress](#show_progress) is `true` this setting determines how the install dialog's are displayed. The default is `true`. If set to `true` then the dialog's are owned by the LibreOffice GUI Window. If set to `false` then the dialog's are not owned by the LibreOffice GUI Window.
+
+When `true` dialogs can be minimized or sent to the background. When `false` the dialogs are always on top of the LibreOffice GUI Window.
+
+##### resource_dir_name
+
+This is the name of the resource folder that is copied into the extension. The default is `resource_dir_name= "resources"` and does not require changing.
+
+##### resource_properties_prefix
+
+This is the prefix used for resource properties. The default is `resource_properties_prefix = "pipstrings"` and does not require changing. Unless you rename all of the locale files in the `resources` folder.
+
+##### default_locale
+
+This default locale. Default value is `default_locale = ["en", "US"]`.
+
+Must be at least one value and no more then three values. The first value is the language code and the second value is the country code. The third value is the variant code and is optional.
