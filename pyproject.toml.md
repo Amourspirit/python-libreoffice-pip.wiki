@@ -235,7 +235,7 @@ This value does not require being updated. When pip is installed via its wheel f
 
 ##### log_file
 
-This is the name of the log file that is created in the user directory.  The log file is used to log messages from the extension. The user directory path is determined by LibreOffice.
+This is the name of the log file that is created in the user folder.  The log file is used to log messages from the extension. The user folder path is determined by LibreOffice.
 
 If you want to turn off logging set this value to an empty string (`log_file = ""`).
 
@@ -278,7 +278,7 @@ On Windows LibreOffice can be launched from `soffice.com` to start LibreOffice w
 
 ##### lo_pip
 
-This is the name that the `oxt/___lo_pip___` directory is renamed to during the build process. This is the directory that contains the pip files that are copied into the extension.
+This is the name that the `oxt/___lo_pip___` folder is renamed to during the build process. This is the folder that contains the pip files that are copied into the extension.
 
 For example `lo_pip = "my_extension_pip"` will copy `oxt/___lo_pip___` to `build/my_extension_pip` during the build process.
 
@@ -351,7 +351,7 @@ This is the section that contains configuration values used by the build process
 
 ##### auto_install_in_site_packages
 
-Determines if pip will install the extension in the user site packages directory. The default is `true`. If set to `false` then the extension will be installed in the user directory. In most cases the result will be the same, so the default value is usually fine.
+Determines if pip will install the extension in the user site packages folder. The default is `true`. If set to `false` then the extension will be installed in the user folder. In most cases the result will be the same, so the default value is usually fine.
 
 Flatpak ignores this setting and always installs packages in the `~/.var/app/org.libreoffice.LibreOffice/sandbox/lib/python<VER>/site-packages` where `<VER>` is the python major and minor version.
 
@@ -359,13 +359,13 @@ This setting is also ignored if the `All User` option is selected during install
 
 ##### build_dir
 
-This is the directory that the extension is built in. This directory is deleted and recreated during the build process. The default is `build` and does not require changing.
+This is the folder that the extension is built in. This folder is deleted and recreated during the build process. The default is `build` and does not require changing.
 
 ##### dist_dir
 
-This is the directory that the extension is compiled to during the build process. The default is `tmp_dist` and should be changed. Setting this value to `dist` will cause the extension to be compiled `dist` directory in the project root.
+This is the folder that the extension is compiled to during the build process. The default is `tmp_dist` and should be changed. Setting this value to `dist` will cause the extension to be compiled `dist` folder in the project root.
 
-By default `tmp_dist` is added to the `.gitignore` file. This means the `tmp_dist` directory will not be added to the git repository. By setting this value to `dist_dir = "dist"` it will be include on GitHub. This is usually a good idea. By including the `dist` directory on GitHub it makes it possible for LibreOffice to update the extension from GitHub. Also it makes it possible for users to download the extension from GitHub.
+By default `tmp_dist` is added to the `.gitignore` file. This means the `tmp_dist` folder will not be added to the git repository. By setting this value to `dist_dir = "dist"` it will be include on GitHub. This is usually a good idea. By including the `dist` folder on GitHub it makes it possible for LibreOffice to update the extension from GitHub. Also it makes it possible for users to download the extension from GitHub.
 
 The [update_url_xml](#update_url_xml) and [update_url_oxt](#update_url_oxt) tokens can be used to create the update url for the extension by taking advantage of the `dist_dir` and adding the `oxt_name` to it.
 
@@ -375,19 +375,19 @@ If this value is set to `true` then the extension will attempt to install [wheel
 
 ##### oxt_name
 
-This is the name of the compiled OXT file. The default is `OooPip` and should be changed to suite your project. After building the extension the OXT file will be located in the directory set by the [dist_dir](#dist_dir) value.
+This is the name of the compiled OXT file. The default is `OooPip` and should be changed to suite your project. After building the extension the OXT file will be located in the folder set by the [dist_dir](#dist_dir) value.
 
 
 ##### py_pkg_dir
 
-When [py_pkg_files](#py_pkg_files) and/or [py_pkg_names](#py_pkg_names) are used then this is the name of the zip file that they will be compiled into in the root of the `build` directory. The default is `py_pkg.zip` and does not require changing.
+When [py_pkg_files](#py_pkg_files) and/or [py_pkg_names](#py_pkg_names) are used then this is the name of the zip file that they will be compiled into in the root of the `build` folder. The default is `py_pkg.zip` and does not require changing.
 
 See Also: [py_pkg_files](#py_pkg_files), [py_pkg_names](#py_pkg_names)
 
 ##### py_pkg_files
 
-This is a list of directories that will be compiled into a zip file in the root of the `build` directory. The default is `[]` and does not require changing. Any files listed here must already be installed in the projects virtual environment. Also the names must be the same as the names in the virtual environment and **not necessarily the package name**.
-For instance the package name `ooouno` is installed as `ooo` in the virtual environment. So the directory name must be `ooo` and not `ooouno`.
+This is a list of directories that will be compiled into a zip file in the root of the `build` folder. The default is `[]` and does not require changing. Any files listed here must already be installed in the projects virtual environment. Also the names must be the same as the names in the virtual environment and **not necessarily the package name**.
+For instance the package name `ooouno` is installed as `ooo` in the virtual environment. So the folder name must be `ooo` and not `ooouno`.
 
 Any packages include in this manor must be pure python packages. If the package contains any binaries then it will not work on other platforms.
 
@@ -408,9 +408,9 @@ See Also: [py_pkg_dir](#py_pkg_dir), [py_pkg_names](#py_pkg_names)
 
 ##### py_pkg_names
 
-This is a list of files that will be compiled into a zip file in the root of the `build` directory. The default is `[]` and does not require changing. Any files listed here must already be installed in the projects virtual environment. 
+This is a list of files that will be compiled into a zip file in the root of the `build` folder. The default is `[]` and does not require changing. Any files listed here must already be installed in the projects virtual environment. 
 
-For example if you wanted to include the `typing_extensions.py` which is installed in the root of the virtual environments site-package directory then you would add `typing_extensions.py` to the list.
+For example if you wanted to include the `typing_extensions.py` which is installed in the root of the virtual environments site-package folder then you would add `typing_extensions.py` to the list.
 
 ```toml
 [tool.oxt.config]
@@ -438,7 +438,7 @@ The build process will also process other specific files such a the `oxt/py_runn
 
 ##### update_file
 
-This is the name given to the `src/ext.update.xml` when it is copied into the [dist_dir](#dist_dir) directory. The default is `update.xml` and does not require changing.
+This is the name given to the `src/ext.update.xml` when it is copied into the [dist_dir](#dist_dir) folder. The default is `update.xml` and does not require changing.
 
 ##### zip_preinstall_pure
 
