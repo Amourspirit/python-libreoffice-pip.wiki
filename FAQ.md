@@ -403,12 +403,7 @@ from .my_class import MyClass
 
 [![permalink]](#user-content-lo-pip-in-macros)
 
-Yes. The `___lo_pip___` folder is treated as a separate module. This module is unloaded after the extension is loaded to not waist memory; However, the module is still available via `import ___lo_pip___` whereas `___lo_pip___` is the value of [lo_pip](./pyproject.toml#lo_pip).
-
-
-Comment out `self._remove_py_req_pkgs_from_sys_path()` at the end of the `execute()` method.
-
-Comment out `del sys.modules["___lo_pip___"]` in the `__del__()` method.
+Yes. The `___lo_pip___` folder is treated as a separate module. This module is unloaded after the extension is loaded as to not waist memory; However, the module is still available via `import ___lo_pip___` whereas `___lo_pip___` is the value of [lo_pip](./pyproject.toml#lo_pip).
 
 </details>
 
