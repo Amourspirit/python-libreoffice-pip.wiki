@@ -62,6 +62,8 @@ log_name = "My Extension"
 lo_pip = "my_extension"
 ```
 
+Configure [publisher](./pyproject.toml#tooloxtlocalepublisher), [name](./pyproject.toml#tooloxtlocalename) and [desc](./pyproject.toml#tooloxtlocaledesc) sections.
+
 Remove existing packages and add your python package requirements to the `pyproject.toml` file:
 
 ```toml

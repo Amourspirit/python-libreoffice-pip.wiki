@@ -439,6 +439,8 @@ This section contains the names of the extension in various languages.
 
 The values here are used to update the `build/description.xml` file ( [build_dir](#build_dir) ).
 
+Tokens can also be used in the values.
+
 ```toml
 [tool.oxt.locale.name]
 en = "___display_name___"
@@ -457,6 +459,8 @@ This section contains the description of the extension in various languages.
 The values here are used to update the `build/description.xml` file ( [build_dir](#build_dir) ).
 
 Each value here also creates a language file in the `build/pkg-desc` folder.
+
+Tokens can also be used in the values.
 
 ```toml
 [tool.oxt.locale.desc]
