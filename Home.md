@@ -20,6 +20,7 @@ Tested on the following:
 - Linux Flatpak installed LibreOffice
 - Linux AppImage LibreOffice
 
-For a working example see:
+For a working example see the following extensions:
+
 - [OOO Development Tools Extension](https://github.com/Amourspirit/libreoffice_ooodev_ext#readme)
-- [LibreOffice Extension - OooDev GUI Automation for Windows](https://github.com/Amourspirit/ooodev-gui-win-ext#readme)
+- [OooDev GUI Automation for Windows](https://github.com/Amourspirit/ooodev-gui-win-ext#readme)
