@@ -51,8 +51,8 @@ Configure [token](./pyproject.toml#tooloxttoken) section.
 [tool.oxt.token]
 lo_identifier = "org.openoffice.extensions.my_extension"
 lo_implementation_name = "MyCoolExtension"
-display_name_en_us = "LibreOffice Extension for Cool Things"
-description_en_us = "Adds Python code that can do cool things"
+display_name = "LibreOffice Extension for Cool Things"
+description = "Adds Python code that can do cool things"
 publisher_en_us = "MyPublisherName"
 publisher_url = "https://github.com/MyPublisherName/python-libreoffice-cool-ext"
 update_url_xml = "https://raw.githubusercontent.com/MyPublisherName/python-libreoffice-cool-ext/main/___dist_dir___/___update_file___"

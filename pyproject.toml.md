@@ -93,68 +93,15 @@ combined with [lo_implementation_name](#lo_implementation_name).
 
 For example, `lo_identifier= "org.openoffice.extensions.ooopip"` and `lo_implementation_name = "OooPipRunner"`. The full implementation name is `org.openoffice.extensions.ooopip.OooPipRunner`.
 
-##### display_name_en_us
+##### display_name
 
-The English display name of your extension.
-
-This is used in `oxt/description.xml` as a placeholder.
-
-```xml
-<display-name>
-    <name lang="en">___display_name_en_us___</name>
-</display-name>
-```
-
-If you want to add other languages then add them to the `[tool.oxt.token]` section.
-
-For example to add a french display name add the following to `[tool.oxt.token]`.
-
-```toml
-[tool.oxt.token]
-display_name_fr = "Modèle Pip Python LibreOffice"
-```
-
-Update the `oxt/description.xml` to include the new display name.
-
-```xml
-<display-name>
-    <name lang="en">___display_name_en_us___</name>
-    <name lang="fr">___display_name_fr___</name>
-</display-name>
-```
+The display name of your extension.
 
 See Also Element [/description/display-name/name](https://wiki.openoffice.org/wiki/Documentation/DevGuide/Extensions/Description_of_XML_Elements#Element_.2Fdescription.2Fdisplay-name) on OpenOffice Wiki.
 
-##### description_en_us
+##### description
 
-The English description of your extension.
-
-This is used in `oxt/pkg-desc/descr-en.txt` as a placeholder.
-
-If you want to add other languages then add them to the `[tool.oxt.token]` section.
-
-For example to add a french description add the following to `[tool.oxt.token]`.
-
-```toml
-[tool.oxt.token]
-description_fr = "Modèle pour la création d'extensions basées sur pip pour LibreOffice"
-```
-
-Create a new file `oxt/pkg-desc/descr-fr.txt` and add the french description.
-Add the token placeholder to `oxt/pkg-desc/descr-fr.txt`.
-
-```txt
-___description_fr___
-```
-
-Update the `oxt/description.xml` to include the new description.
-
-```xml
-<extension-description>
-    <src xlink:href="pkg-desc/descr-en.txt" lang="en" />
-    <src xlink:href="pkg-desc/descr-fr.txt" lang="fr" />
-</extension-description>
-```
+The description of your extension.
 
 See Also Element [/description/extension-description](https://wiki.openoffice.org/wiki/Documentation/DevGuide/Extensions/Description_of_XML_Elements#Element_.2Fdescription.2Fextension-description) on OpenOffice Wiki.
 
@@ -469,3 +416,55 @@ This is the prefix used for resource properties. The default is `resource_proper
 This default locale. Default value is `default_locale = ["en", "US"]`.
 
 Must be at least one value and no more then three values. The first value is the language code and the second value is the country code. The third value is the variant code and is optional.
+
+
+### [tool.oxt.locale.publisher]
+
+This section contains the various language names for the publisher.
+
+Can contain any number of languages. Must be in the format shown below.
+Tokens [publisher](#publisher) and [publisher_url](#publisher_url) can be used in the values.
+
+```toml
+[tool.oxt.locale.publisher]
+en = { name = "___publisher___", url="___publisher_url___" }
+fr = { name = "AmourEsprit", url="___publisher_url___/fr" }
+```
+
+The values here are used to update the `build/description.xml` file ( [build_dir](#build_dir) ) and the `dist/update.xml` file, ( see [dist_dir](#dist_dir) ).
+
+### [tool.oxt.locale.name]
+
+This section contains the names of the extension in various languages.
+
+The values here are used to update the `build/description.xml` file ( [build_dir](#build_dir) ).
+
+```toml
+[tool.oxt.locale.name]
+en = "___display_name___"
+fr = "Modèle LibreOffice Python Pip"
+de = "LibreOffice Python Pip Vorlage"
+pt = "Modelo LibreOffice Python Pip"
+es = "Plantilla LibreOffice Python Pip"
+```
+
+See Also Element [/description/display-name/name](https://wiki.openoffice.org/wiki/Documentation/DevGuide/Extensions/Description_of_XML_Elements#Element_.2Fdescription.2Fdisplay-name) on OpenOffice Wiki.
+
+### [tool.oxt.locale.desc]
+
+This section contains the description of the extension in various languages.
+
+The values here are used to update the `build/description.xml` file ( [build_dir](#build_dir) ).
+
+Each value here also creates a language file in the `build/pkg-desc` folder.
+
+```toml
+[tool.oxt.locale.desc]
+en = "___description___"
+fr = "Modèle pour créer des extensions basées sur pip pour LibreOffice"
+de = "Vorlage zum Erstellen von pip-basierten Erweiterungen für LibreOffice"
+pt = "Modelo para criar extensões baseadas em pip para o LibreOffice"
+es = "Plantilla para crear extensiones basadas en pip para LibreOffice"
+```
+
+See Also Element [/description/extension-description](https://wiki.openoffice.org/wiki/Documentation/DevGuide/Extensions/Description_of_XML_Elements#Element_.2Fdescription.2Fextension-description) on OpenOffice Wiki.
