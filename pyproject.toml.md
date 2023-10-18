@@ -408,6 +408,7 @@ The values here are used to update the `build/description.xml` file ( [build_dir
 
 See Also Element [/description/publisher](https://wiki.openoffice.org/wiki/Documentation/DevGuide/Extensions/Description_of_XML_Elements#Element_.2Fdescription.2Fpublisher) on OpenOffice Wiki.
 
+**NOTE:** Language codes are not the same as country codes. For example `en` is the language code for English and `US` is the country code for United States. The language code and country code are separated by a `_` (underscore) and not a `-` (dash). Example: `en_US`.
 
 ### [tool.oxt.locale.name]
 
@@ -427,6 +428,8 @@ es = "Plantilla LibreOffice Python Pip"
 ```
 
 See Also Element [/description/display-name/name](https://wiki.openoffice.org/wiki/Documentation/DevGuide/Extensions/Description_of_XML_Elements#Element_.2Fdescription.2Fdisplay-name) on OpenOffice Wiki.
+
+**NOTE:** Language codes are not the same as country codes. For example `en` is the language code for English and `US` is the country code for United States. The language code and country code are separated by a `_` (underscore) and not a `-` (dash). Example: `en_US`.
 
 ### [tool.oxt.locale.desc]
 
@@ -448,3 +451,5 @@ es = "Plantilla para crear extensiones basadas en pip para LibreOffice"
 ```
 
 See Also Element [/description/extension-description](https://wiki.openoffice.org/wiki/Documentation/DevGuide/Extensions/Description_of_XML_Elements#Element_.2Fdescription.2Fextension-description) on OpenOffice Wiki.
+
+**NOTE:** Language codes are not the same as country codes. For example `en` is the language code for English and `US` is the country code for United States. The language code and country code are separated by a `_` (underscore) and not a `-` (dash). Example: `en_US`.
