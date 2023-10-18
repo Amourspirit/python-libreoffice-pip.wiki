@@ -109,38 +109,11 @@ See Also Element [/description/extension-description](https://wiki.openoffice.or
 
 The Url to the publisher of your extension. This is often the url to your GitHub profile.
 
-##### publisher_en_us
+##### publisher
 
-The English publisher of your extension.
+The publisher of your extension.
 
-This is used in `oxt/description.xml` as a placeholder.
-
-```xml
-<publisher>
-    <name lang="en" xlink:href="___publisher_url___">___publisher_en_us___</name>
-</publisher>
-```
-
-If you want to add other languages then add them to the `[tool.oxt.token]` section.
-
-For example to add a french publish add the following to `[tool.oxt.token]`.
-
-```toml
-[tool.oxt.token]
-publisher_fr = "AmourSpirit"
-```
-
-Update the `oxt/description.xml` to include the new publisher name.
-
-```xml
-<publisher>
-    <name lang="en" xlink:href="___publisher_url___">___publisher_en_us___</name>
-    <name lang="fr" xlink:href="___publisher_url___">___publisher_fr___</name>
-</publisher>
-```
-
-See Also Element [/description/publisher](https://wiki.openoffice.org/wiki/Documentation/DevGuide/Extensions/Description_of_XML_Elements#Element_.2Fdescription.2Fpublisher) on OpenOffice Wiki.
-
+See Also: [[tool.oxt.locale.publisher]](./pyproject.toml#tooloxtlocalepublisher)
 
 ##### update_url_xml
 
@@ -432,6 +405,9 @@ fr = { name = "AmourEsprit", url="___publisher_url___/fr" }
 ```
 
 The values here are used to update the `build/description.xml` file ( [build_dir](#build_dir) ) and the `dist/update.xml` file, ( see [dist_dir](#dist_dir) ).
+
+See Also Element [/description/publisher](https://wiki.openoffice.org/wiki/Documentation/DevGuide/Extensions/Description_of_XML_Elements#Element_.2Fdescription.2Fpublisher) on OpenOffice Wiki.
+
 
 ### [tool.oxt.locale.name]
 
