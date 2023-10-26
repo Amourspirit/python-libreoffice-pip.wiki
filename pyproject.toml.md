@@ -23,7 +23,7 @@ lxml = "^4.9"
 
 This section currently only applies to Windows.
 
-This is the section that determines if a package is isolated or not. If a package is isolated then it will be installed into a separate `site-packages` folder for 64 bit and 32 bit Windows. If a package is not isolated then it will be installed into the common `site-packages` folder.
+This is the section that determines if a package is isolated or not. If a package is isolated then it will be installed into a separate `site-packages` folder for 64 bit and 32 bit versions of LibreOffice. If a package is not isolated then it will be installed into the common `site-packages` folder.
 
 If an extension is installed for `All Users` this setting is ignored.
 
@@ -33,7 +33,7 @@ If you know this is not an issue for your extension then you can set to `windows
 
 To add a package to the isolated list add the package name to the list.
 
-On Windows the normal `site-package` folder location is something like `C:\Users\user\AppData\Roaming\Python\Python38\site-packages`.
+On Windows the normal `site-package` folder location is something like `C:\Users\user\AppData\Roaming\Python\Python38\site-packages`.  
 An isolated package will be installed into something like: `C:\Users\user\AppData\Roaming\Python\Python38\64\site-packages` or `C:\Users\user\AppData\Roaming\Python\Python38\32\site-packages`
 
 When isolated packages are used the path is automatically added to the python `sys.path` at startup.
@@ -419,15 +419,15 @@ Must be at least one value and no more then three values. The first value is the
 Boolean value. Determines if the extension will create a symbolic link to the CPython files if need.
 The default is `false`.
 
-If set to `true` then the extension will create a symbolic link to the CPython binary files for Mac and Linux AppImage LiberOffice extension installs.
+If set to `true` then the extension will create a symbolic link to the CPython binary files for Mac and Linux AppImage when the LibreOffice extension installs.
 
-Reasoning:
+**Reasoning:**
 
 Mac Os and Linux AppImage installs of LibreOffice have an embedded version of python.
 
 The embedded version of Python can only import from binary files that are compiled for the embedded version of Python.
 However when pip installs packages that contain binary `.so` file it's name might be named something like `bit_generator.cpython-38-x86_64-linux-gnu.so`.
-The issue is that the embedded python cannot import from this version of the binary file. For LibreOffice embedded python `3.8.10` the file would need to be named `bit_generator.cpython-3.8.so`. This is the reason that `numpy` cannot be imported when installed via pip into these version of LibreOffice. The [Numpy for LibreOffice Extension](https://extensions.libreoffice.org/en/extensions/show/41995) takes care of this issue by using the techniques described here.
+The issue is that the embedded python cannot import from this version of the binary file. For LibreOffice embedded python `3.8.10` the file would need to be named `bit_generator.cpython-3.8.so`. This is the reason that `numpy` cannot be imported when installed via pip into Mac and Linxu AppImage versions of LibreOffice. The [Numpy for LibreOffice Extension](https://extensions.libreoffice.org/en/extensions/show/41995) takes care of this issue by using the techniques described here.
 
 By setting `sys_link_cpython = true` the extension will create a symbolic link to the CPython binary files with the expected name.
 This allows the embedded python to import from the CPython binary files for the python package.
