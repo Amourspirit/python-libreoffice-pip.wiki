@@ -427,7 +427,7 @@ Mac Os and Linux AppImage installs of LibreOffice have an embedded version of py
 
 The embedded version of Python can only import from binary files that are compiled for the embedded version of Python.
 However when pip installs packages that contain binary `.so` file it's name might be named something like `bit_generator.cpython-38-x86_64-linux-gnu.so`.
-The issue is that the embedded python cannot import from this version of the binary file. For LibreOffice embedded python `3.8.10` the file would need to be named `bit_generator.cpython-3.8.so`. This is the reason that `numpy` cannot be imported when installed via pip into Mac and Linxu AppImage versions of LibreOffice. The [Numpy for LibreOffice Extension](https://extensions.libreoffice.org/en/extensions/show/41995) takes care of this issue by using the techniques described here.
+The issue is that the embedded python cannot import from this version of the binary file. For LibreOffice embedded python `3.8.10` the file would need to be named `bit_generator.cpython-3.8.so`. This is the reason that `numpy` cannot be imported when installed via pip into Mac OS and Linux AppImage versions of LibreOffice. The [Numpy for LibreOffice Extension](https://extensions.libreoffice.org/en/extensions/show/41995) takes care of this issue by using the techniques described here.
 
 By setting `sys_link_cpython = true` the extension will create a symbolic link to the CPython binary files with the expected name.
 This allows the embedded python to import from the CPython binary files for the python package.
