@@ -436,6 +436,13 @@ If you know the packages you are installing have no binaries then leave this set
 
 See also: [Python bug 36716](https://bugs.python.org/issue36716)
 
+
+##### uninstall_on_update
+
+Boolean value. Determines if the extension will uninstall python package before updating them. The default is `true`.
+It is recommended to leave this value at the default of `true`. Changing to `false` can cause issues when updating python packages,
+such as a package may report more then one version installed.
+
 ### [tool.oxt.locale.publisher]
 
 This section contains the various language names for the publisher.
