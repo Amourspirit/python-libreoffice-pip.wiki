@@ -443,6 +443,22 @@ Boolean value. Determines if the extension will uninstall python package before 
 It is recommended to leave this value at the default of `true`. Changing to `false` can cause issues when updating python packages,
 such as a package may report more then one version installed.
 
+##### install_on_no_uninstall_permission
+
+Gets the flag indicating if a package cannot be uninstalled due to permission error,
+then it will be installed anyway. This is usually the case when a package is installed
+in the system packages folder. Defaults to `true`.
+
+For example the [Numpy Extension](https://extensions.libreoffice.org/en/extensions/show/41995) installs numpy;
+However, on some systems numpy may be installed in the system package folder. This is fine if the version required by the extension is installed.
+However, if the version required by the extension is not installed then the extension will first attempt to uninstall numpy and then install the required version in the user packages folder.
+When numpy is installed in the system packages folder then the extension will not be able to uninstall it due to permission errors.
+In this case the extension will install the required version in the user packages folder anyway if `install_on_no_uninstall_permission = true`.
+For this reason it is recommended to leave this value at the default of `true`.
+
+On some systems such as Ubuntu the system packages folder is loaded after the user packages folder.
+This means that if a package is installed in the system packages folder and the same package is installed in the user packages folder then the user packages folder version will be loaded.
+
 ### [tool.oxt.locale.publisher]
 
 This section contains the various language names for the publisher.
