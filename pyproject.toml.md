@@ -43,7 +43,7 @@ These requirements take precedence over the general requirements
 requests = ">=2.32.3"
 ```
 
-### [tool.oxt.requirements_macos]
+### [tool.oxt.requirements_win]
 
 This is an optional section.
 This section is used to add additional requirements for Windows only.

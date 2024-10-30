@@ -94,6 +94,17 @@ That being said it is highly recommended that you use this template to create yo
 Building the extension is done by running the `make.py` file.
 
 ```bash
+python -m make build -i
+```
+
+The `-i` flag instructs the builder not to compile any `*.idl` file in the `sources` folder.
+Building `*.idl` files requires the LibreOffice SDK to be installed and configured.
+
+The SDK development container is not stable for running and installing your extension but is useful for building `*.idl` files. The SDK development container is not stable because it is not guaranteed to have the SDK version installed as the current Linux container.
+
+If running the SDK development container then the command is:
+
+```bash
 python -m make build
 ```
 
