@@ -21,6 +21,8 @@ The default port is `3020`. See [Opening LibreOffice in Vs Code](https://github.
 
 When starting a Codespace or Dev Container select `LibreOffice Python App` from the list of containers.
 The `LibreOffice Python App SDK` container is used to build `*.idl` files into `*.rdb` files.
+Hint: After you compile `*.idl` files into `*.rdb` files via the SDK development container copy the `*.rdb` files into the `./oxt` folder. Then you do no need the SDK and you can build using `python -m make build -i`
+
 
 
 See Also: Live LibreOffice Python [Getting Started](https://github.com/Amourspirit/live-libreoffice-python/wiki/Getting-Started)
