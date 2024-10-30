@@ -23,8 +23,6 @@ When starting a Codespace or Dev Container select `LibreOffice Python App` from 
 The `LibreOffice Python App SDK` container is used to build `*.idl` files into `*.rdb` files.
 Hint: After you compile `*.idl` files into `*.rdb` files via the SDK development container copy the `*.rdb` files into the `./oxt` folder. Then you do no need the SDK and you can build using `python -m make build -i`
 
-
-
 See Also: Live LibreOffice Python [Getting Started](https://github.com/Amourspirit/live-libreoffice-python/wiki/Getting-Started)
 
 ### Step 3. Running Locally

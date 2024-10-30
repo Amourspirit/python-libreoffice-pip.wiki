@@ -101,6 +101,7 @@ The `-i` flag instructs the builder not to compile any `*.idl` file in the `sour
 Building `*.idl` files requires the LibreOffice SDK to be installed and configured.
 
 The SDK development container is not stable for running and installing your extension but is useful for building `*.idl` files. The SDK development container is not stable because it is not guaranteed to have the SDK version installed as the current Linux container.
+Hint: After you compile `*.idl` files into `*.rdb` files via the SDK development container copy the `*.rdb` files into the `./oxt` folder. Then you do no need the SDK and you can build using `python -m make build -i`
 
 If running the SDK development container then the command is:
 
