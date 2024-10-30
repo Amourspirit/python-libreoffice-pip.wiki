@@ -19,6 +19,42 @@ verr = ">=1.1.2"
 lxml = "^4.9"
 ```
 
+### [tool.oxt.requirements_linux]
+
+This is an optional section.
+This section is used to add additional requirements for Linux only.
+
+These requirements take precedence over the general requirements
+
+```toml
+[tool.oxt.requirements_linux]
+requests = ">=2.32.3"
+```
+
+### [tool.oxt.requirements_macos]
+
+This is an optional section.
+This section is used to add additional requirements for Mac OS only.
+
+These requirements take precedence over the general requirements
+
+```toml
+[tool.oxt.requirements_macos]
+requests = ">=2.32.3"
+```
+
+### [tool.oxt.requirements_macos]
+
+This is an optional section.
+This section is used to add additional requirements for Windows only.
+
+These requirements take precedence over the general requirements
+
+```toml
+[tool.oxt.requirements_win]
+requests = ">=2.32.3"
+```
+
 ### [tool.oxt.isolate]
 
 This section currently only applies to Windows.
@@ -358,7 +394,7 @@ For example if you wanted to include the `typing_extensions.py` which is install
 
 ```toml
 [tool.oxt.config]
-py_pkg_files = ["typing_extensions.py]
+py_pkg_files = ["typing_extensions.py"]
 ```
 
 This setting is for special case and should not be used in most cases. If you are not sure if you need this setting then you probably do not need it.
@@ -379,6 +415,21 @@ token_file_ext = ["txt", "xml", "xcu"]
 When the build process is run it will search for files with the extensions listed in `token_file_ext` and replace any tokens found in those files.
 
 The build process will also process other specific files such a the `oxt/py_runner.py` file.
+
+See Also: [tokes_files](#tokes_files)
+
+##### tokes_files
+
+This is similar to [token_file_ext](#token_file_ext) but is a list of specific files that will be processed for tokens. The default is `[]`.
+
+For example if you need to process some `*.py` file for tokens then you would add the file name to the list.
+To process all `*.py` files in the in the `oxt` folder you could alternatively use add  `["py"]` to [token_file_ext](#token_file_ext).
+
+```toml
+[tool.oxt.config]
+tokes_files = ["python_impl.py"]
+```
+
 
 ##### update_file
 
@@ -458,6 +509,60 @@ For this reason it is recommended to leave this value at the default of `true`.
 
 On some systems such as Ubuntu the system packages folder is loaded after the user packages folder.
 This means that if a package is installed in the system packages folder and the same package is installed in the user packages folder then the user packages folder version will be loaded.
+
+##### oo_types_uno
+
+This is the path to the `types.rdb` file.
+The default is `oo_types_uno = "/usr/lib/libreoffice/program/types.rdb"` and should be changed to suite your system.
+
+The `types.rdb` file is used to determine the UNO types that are available in LibreOffice.
+This is usually only needed when building a Calc Addon.
+
+`oo_types_office` and `oo_types_office` are related and usually located in the same place.
+If your are running the (SKK) development container then the default values should be fine.
+
+##### oo_types_office
+
+This is the path to the `offapi.rdb` file.
+The default is `oo_types_office = "/usr/lib/libreoffice/program/offapi.rdb"` and should be changed to suite your system.
+
+The `offapi.rdb` file is used to determine the UNO types that are available in LibreOffice.
+This is usually only needed when building a Calc Addon.
+
+`oo_types_office` and `oo_types_office` are related and usually located in the same place.
+If your are running the (SKK) development container then the default values should be fine.
+
+##### run_imports
+
+This is an optional list of python packages that must be installed before the extension can be run.
+The default is `[]`.
+
+##### run_imports_linux
+
+This is an optional list of python packages that must be installed before the extension can be run on Linux.
+These packages are in addition to the [run_imports](#run_imports) list.
+
+##### run_imports_macos
+
+This is an optional list of python packages that must be installed before the extension can be run on Mac OS.
+These packages are in addition to the [run_imports](#run_imports) list.
+
+##### run_imports_win
+
+This is an optional list of python packages that must be installed before the extension can be run on Windows.
+These packages are in addition to the [run_imports](#run_imports) list.
+
+##### no_pip_remove
+
+This is a list of python packages that should not be removed when packages are being removed. The default is `["pip", "setuptools", "wheel"]`.
+
+
+##### unload_after_install
+
+This is a boolean value that determines if the extension will be unloaded after the install process is complete. The default is `true`.
+If set to `false` then the extension will not be unloaded after the install process is complete.
+
+If you extension needs to use the install library after the install process is complete then set this value to `false`.
 
 ### [tool.oxt.locale.publisher]
 
