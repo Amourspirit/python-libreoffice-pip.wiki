@@ -10,7 +10,7 @@ The package name followed by ` = ` and then the version constraint.
 
 If the package you are using has no version constraint then the constraint can be set to empty string or `"==*"`
 
-For more fine grained control use [[tool.oxt.py_packages]](##tooloxtpy_packages)
+For more fine grained control use [[tool.oxt.py_packages]](#tooloxtpy_packages)
 
 See Poetry [Dependency specification](https://python-poetry.org/docs/dependency-specification/) for constraint formats
 
@@ -23,16 +23,16 @@ lxml = "^4.9"
 
 ### [tool.oxt.requirements_linux]
 
-This section is no longer used and has been replaced by [[tool.oxt.py_packages]](##tooloxtpy_packages).
+This section is no longer used and has been replaced by [[tool.oxt.py_packages]](#tooloxtpy_packages).
 
 
 ### [tool.oxt.requirements_macos]
 
-This section is no longer used and has been replaced by [[tool.oxt.py_packages]](##tooloxtpy_packages).
+This section is no longer used and has been replaced by [[tool.oxt.py_packages]](#tooloxtpy_packages).
 
 ### [tool.oxt.requirements_win]
 
-This section is no longer used and has been replaced by [[tool.oxt.py_packages]](##tooloxtpy_packages).
+This section is no longer used and has been replaced by [[tool.oxt.py_packages]](#tooloxtpy_packages).
 
 ```toml
 [tool.oxt.requirements_win]
