@@ -55,7 +55,7 @@ These requirements take precedence over the general requirements
 requests = ">=2.32.3"
 ```
 
-### \[\[tool.oxt.py_packages\]\]
+### [[tool.oxt.py_packages]]
 
 ```toml
 [[tool.oxt.py_packages]]
