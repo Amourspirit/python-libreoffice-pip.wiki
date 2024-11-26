@@ -55,6 +55,16 @@ These requirements take precedence over the general requirements
 requests = ">=2.32.3"
 ```
 
+### \[\[tool.oxt.py_packages\]\]
+
+```toml
+[[tool.oxt.py_packages]]
+name="verr"
+version="1.1.2"
+platforms=["all"]
+# ignore_platforms=["flatpak", "snap"]
+```
+
 ### [tool.oxt.isolate]
 
 This section currently only applies to Windows.
