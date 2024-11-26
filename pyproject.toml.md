@@ -10,6 +10,8 @@ The package name followed by ` = ` and then the version constraint.
 
 If the package you are using has no version constraint then the constraint can be set to empty string or `"==*"`
 
+For more fine grained control use [[tool.oxt.py_packages]](##tooloxtpy_packages)
+
 See Poetry [Dependency specification](https://python-poetry.org/docs/dependency-specification/) for constraint formats
 
 ```toml
@@ -21,34 +23,16 @@ lxml = "^4.9"
 
 ### [tool.oxt.requirements_linux]
 
-This is an optional section.
-This section is used to add additional requirements for Linux only.
+This section is no longer used and has been replaced by [[tool.oxt.py_packages]](##tooloxtpy_packages).
 
-These requirements take precedence over the general requirements
-
-```toml
-[tool.oxt.requirements_linux]
-requests = ">=2.32.3"
-```
 
 ### [tool.oxt.requirements_macos]
 
-This is an optional section.
-This section is used to add additional requirements for Mac OS only.
-
-These requirements take precedence over the general requirements
-
-```toml
-[tool.oxt.requirements_macos]
-requests = ">=2.32.3"
-```
+This section is no longer used and has been replaced by [[tool.oxt.py_packages]](##tooloxtpy_packages).
 
 ### [tool.oxt.requirements_win]
 
-This is an optional section.
-This section is used to add additional requirements for Windows only.
-
-These requirements take precedence over the general requirements
+This section is no longer used and has been replaced by [[tool.oxt.py_packages]](##tooloxtpy_packages).
 
 ```toml
 [tool.oxt.requirements_win]
@@ -57,12 +41,52 @@ requests = ">=2.32.3"
 
 ### `[[tool.oxt.py_packages]]`
 
+This is the section that python packages are entered with extra filters for platforms.
+
+For each package a new `[[tool.oxt.py_packages]]` section is added.
+
+The possible fields are:
+
+- `name` - The name of the package.
+- `version` - The version constraint for the package.
+- `restriction` - The restriction for the package.
+  - The default is `">="`. The restriction can be `""`, `">"`, `"<"`, `">="`, `"<="`, `"=="`, `"!="`.
+  - If the value is `""` then the version constraint is ignored and pip will install the latest version.
+- `platforms` - A list of platforms that the package is installed on.
+  - The default is `["all"]`. If the package is not installed on a platform then the package is not installed on that platform.
+  - Allowed values are `all`, `linux`, `macos`, `windows`.
+- `ignore_platforms` - A list of platforms that the package is not installed on.
+  - Allowed values are `linux`, `macos`, `windows`, `flatpak`, `snap`.
+
+This example instals `verr` version `1.0.0` on Windows only.
+
 ```toml
 [[tool.oxt.py_packages]]
 name="verr"
+version="1.0.0"
+restriction="=="
+platforms=["win"]
+```
+
+This example installs `verr` version `1.1.0` or greater on Linux and Mac OS only.
+
+```toml
+[[tool.oxt.py_packages]]
+name="verr"
+version="1.1.0"
+restriction=">="
+platforms=["linux", "macos"]
+ignore_platforms=["win"]
+```
+
+This example installs `requests` version `1.1.2` on all platforms except `flatpak` and `snap`.
+
+```toml
+[[tool.oxt.py_packages]]
+name="requests"
 version="1.1.2"
 platforms=["all"]
-# ignore_platforms=["flatpak", "snap"]
+ignore_platforms=["flatpak", "snap"]
 ```
 
 ### [tool.oxt.isolate]
