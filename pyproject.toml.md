@@ -566,6 +566,14 @@ This is usually only needed when building a Calc Addon.
 `oo_types_office` and `oo_types_office` are related and usually located in the same place.
 If your are running the (SKK) development container then the default values should be fine.
 
+##### require_install_name_match
+
+This is a boolean value that determines if the package file name must match the [lo_pip](#lo_pip) name. The default is `false`.
+If set to `true` then the package file name must match the [lo_pip](#lo_pip) name or a message box warning will be displayed.
+
+So if the [lo_pip](#lo_pip) is set to `my_extension_pip` the file name is `my_extension_pip(1).oxt` a message box warning
+will be displayed that warns the user that the file must be renamed to `my_extension_pip.oxt` and reinstalled.
+
 ##### run_imports
 
 This is an optional list of python packages that must be installed before the extension can be run.
