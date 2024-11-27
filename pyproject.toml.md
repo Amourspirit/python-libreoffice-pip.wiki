@@ -300,6 +300,8 @@ It is critical the each project have a unique value for `lo_pip`. If two project
 
 Even though the module gets unloaded when the extension class is destructed, Python does not always destruct the extension class before the next extension is loaded. So if two extensions have the same `lo_pip` value then the second extension will not be able to load the module.
 
+See Also [require_install_name_match](#require_install_name_match)
+
 ##### platform
 
 This is the platform(s) that your extension can run on.
