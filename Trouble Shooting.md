@@ -4,7 +4,7 @@ If you are unable to launch the development container locally on linux, and you 
 ```
 Caused by: dns error: failed to lookup address information: Try again
 ```
-in the build log file, you may need to update `daemon.json` file.
+in the build log file, you may need to update Dockers `daemon.json` file.
 
 In terminal run:
 ```sh
