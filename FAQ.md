@@ -91,10 +91,19 @@ That being said it is highly recommended that you use this template to create yo
 
 [![permalink]](#user-content-how-to-build)
 
+This project use [uv] for project management and it is uuse to rnu the `make.py` file is used to build the extension. Threre is also a Makefile that can be used to build the extension.
+
+
 Building the extension is done by running the `make.py` file.
 
 ```bash
-python -m make build -i
+uv run make.py build -i
+```
+
+Using Makefile:
+
+```bash
+make build
 ```
 
 The `-i` flag instructs the builder not to compile any `*.idl` file in the `sources` folder.
@@ -106,7 +115,13 @@ Hint: After you compile `*.idl` files into `*.rdb` files via the SDK development
 If running the SDK development container then the command is:
 
 ```bash
-python -m make build
+uv run make.py build
+```
+
+Using Makefile:
+
+```bash
+make build_idx
 ```
 
 This will build the extension and place the output in the `tmp_dist` folder.
@@ -420,3 +435,5 @@ Yes. The `___lo_pip___` folder is treated as a separate module. This module is u
 </details>
 
 [permalink]: https://user-images.githubusercontent.com/4193389/271795513-7155e6fa-e5aa-46c5-8023-77fbf80a3e4b.svg
+
+[uv]: https://docs.astral.sh/uv/
