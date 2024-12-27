@@ -29,15 +29,13 @@ See Also: Live LibreOffice Python [Getting Started](https://github.com/Amourspir
 
 Clone your new repository to your local machine.
 
-This project used [poetry](https://python-poetry.org/) to manage the python packages. If you are not familiar with poetry, it is a python package manager that is similar to npm for nodejs or pip for python.
+This project used [uv] to manage the python packages. If you are not familiar with [uv], it is a python package manager (and more) that is similar to npm for nodejs or pip for python.
 
 After your project is cloned run the following command to create and virtual environment and install dependencies.
 
 ```bash
-poetry install
+uv sync
 ```
-
-See Also: Guide [Configure a Poetry environment](https://python-ooo-dev-tools.readthedocs.io/en/latest/guide/virtual_env/poetry_env.html)
 
 ### Step 4. Update configuration
 
@@ -106,10 +104,12 @@ If you are not replacing this code then delete the `pythonpath` sub-directory.
 
 ## Build the extension
 
+See Also [FAQ: Build](./FAQ#user-content-how-to-build)
+
 Build the extension by running the following command:
 
 ```bash
-python -m make build
+make build
 ```
 
 Because we set the `dist_dir` to `dist` in the `pyproject.toml` file, the extension will be built in the `dist` directory of the project root.
@@ -127,3 +127,5 @@ With the console open you should be able to import any python packages that you 
 >>> verr.__file__
 '/home/user/.local/lib/python3.10/site-packages/verr/__init__.py'
 ```
+
+[uv]: https://docs.astral.sh/uv/
