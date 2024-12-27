@@ -77,14 +77,19 @@ verr = ">=1.1.2"
 
 See Also: [[tool.oxt.requirements]](pyproject.toml#tooloxtrequirements)
 
-Configure poetry section.
+Configure project section.
 
 ```toml
-[tool.poetry]
+[project]
 name = "My LibreOffice Extension"
 version = "1.0.0"
 description = "My really cool extension for for LibreOffice"
-authors = ["My Name <myname@nonexisting.com>"]
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+authors = [
+    {name = "My Nmae", email = "myname@nonexisting.com"}
+]
 ```
 
 See Also: [pyproject.toml](./pyproject.toml)
