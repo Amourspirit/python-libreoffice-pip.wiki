@@ -110,7 +110,7 @@ The `-i` flag instructs the builder not to compile any `*.idl` file in the `sour
 Building `*.idl` files requires the LibreOffice SDK to be installed and configured.
 
 The SDK development container is not stable for running and installing your extension but is useful for building `*.idl` files. The SDK development container is not stable because it is not guaranteed to have the SDK version installed as the current Linux container.
-Hint: After you compile `*.idl` files into `*.rdb` files via the SDK development container copy the `*.rdb` files into the `./oxt` folder. Then you do no need the SDK and you can build using `python -m make build -i`
+Hint: After you compile `*.idl` files into `*.rdb` files via the SDK development container copy the `*.rdb` files into the `./oxt` folder. Then you do no need the SDK and you can build using `make build`
 
 If running the SDK development container then the command is:
 
@@ -132,7 +132,7 @@ The `build` folder is excluded in `.gitignore` and therefore the [build_dir](./p
 
 The contents in the `build` folder are zipped into the extension file. The extension file is placed in the `tmp_dist` folder.
 
-There are other build options that are available for debugging purposes. Run `python -m make build --help` will show the available options.
+There are other build options that are available for debugging purposes. Run `uv run make.py build --help` will show the available options.
 
 - See Also: [build folder](./Project-Folders#build)
 - See Also: [dist folder](./Project-Folders#tmp_dist)
@@ -148,7 +148,7 @@ There are other build options that are available for debugging purposes. Run `py
 
 Yes. The default template extension can be installed.
 
-If your run this repository in a Codespace and run `python -m make build` on the command line it will build the extension in the `tmp_dist` folder. By default the `verr` and `typing-extensions` packages will be included. This is just for demonstration purposes and these packages can be removed from your extension.
+If your run this repository in a Codespace and run `make build` on the command line it will build the extension in the `tmp_dist` folder. By default the `verr` and `typing-extensions` packages will be included. This is just for demonstration purposes and these packages can be removed from your extension.
 
 The extension can then be installed by using the `Extension Manager` in LibreOffice.
 
