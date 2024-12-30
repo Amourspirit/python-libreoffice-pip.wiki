@@ -45,6 +45,8 @@ This is the section that python packages are entered with extra filters for plat
 
 For each package a new `[[tool.oxt.py_packages]]` section is added.
 
+I wrote a tool to help with this. The tool is called [Toml Builder](https://amour_spirit.pyscriptapps.com/version-runner/latest/py_packages.html). It is a web based tool that helps build the `[[tool.oxt.py_packages]]` sections of the `pyproject.toml` file.
+
 The possible fields are:
 
 - `name` - The name of the package.
@@ -57,6 +59,9 @@ The possible fields are:
   - Allowed values are `all`, `linux`, `macos`, `windows`.
 - `ignore_platforms` - A list of platforms that the package is not installed on.
   - Allowed values are `linux`, `macos`, `windows`, `flatpak`, `snap`.
+- `python_versions` - A list of python versions that the package is installed on.
+  - If ommited then the package is installed on all python versions.
+  - Example `python_versions=["3.9", "3.10", "3.11"]`
 
 This example instals `verr` version `1.0.0` on Windows only.
 
@@ -77,6 +82,7 @@ version="1.1.0"
 restriction=">="
 platforms=["linux", "macos"]
 ignore_platforms=["win"]
+python_versions=["3.9", "3.10", "3.11"]
 ```
 
 This example installs `requests` version `1.1.2` on all platforms except `flatpak` and `snap`.
@@ -87,6 +93,7 @@ name="requests"
 version="1.1.2"
 platforms=["all"]
 ignore_platforms=["flatpak", "snap"]
+python_versions=["3.8"]
 ```
 
 ### [tool.oxt.isolate]
