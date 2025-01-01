@@ -45,7 +45,7 @@ This is the section that python packages are entered with extra filters for plat
 
 For each package a new `[[tool.oxt.py_packages]]` section is added.
 
-I wrote a tool to help with this. The tool is called [Toml Builder](https://amour_spirit.pyscriptapps.com/version-runner/latest/py_packages.html). It is a web based tool that helps build the `[[tool.oxt.py_packages]]` sections of the `pyproject.toml` file.
+I wrote a tool to help with this. The tool is called [Toml Builder]. It is a web based tool that helps build the `[[tool.oxt.py_packages]]` sections of the `pyproject.toml` file.
 
 The possible fields are:
 
@@ -61,7 +61,7 @@ The possible fields are:
   - Allowed values are `linux`, `macos`, `windows`, `flatpak`, `snap`.
 - `python_versions` - A list of python versions that the package is installed on.
   - If ommited then the package is installed on all python versions.
-  - Example `python_versions=["3.9", "3.10", "3.11"]`
+  - Example `python_versions=[">=3.9", "!=3.11.3", "3.13"]`
 
 This example instals `verr` version `1.0.0` on Windows only.
 
@@ -82,7 +82,7 @@ version="1.1.0"
 restriction=">="
 platforms=["linux", "macos"]
 ignore_platforms=["win"]
-python_versions=["3.9", "3.10", "3.11"]
+python_versions=[">=3.9", "<=3.11"]
 ```
 
 This example installs `requests` version `1.1.2` on all platforms except `flatpak` and `snap`.
@@ -93,7 +93,7 @@ name="requests"
 version="1.1.2"
 platforms=["all"]
 ignore_platforms=["flatpak", "snap"]
-python_versions=["3.8"]
+python_versions=[">=3.8"]
 ```
 
 ### [tool.oxt.isolate]
@@ -677,3 +677,11 @@ es = "Plantilla para crear extensiones basadas en pip para LibreOffice"
 See Also Element [/description/extension-description](https://wiki.openoffice.org/wiki/Documentation/DevGuide/Extensions/Description_of_XML_Elements#Element_.2Fdescription.2Fextension-description) on OpenOffice Wiki.
 
 **NOTE:** Language codes are not the same as country codes. For example `en` is the language code for English and `US` is the country code for United States. The language code and country code are separated by a `_` (underscore) and not a `-` (dash). Example: `en_US`.
+
+---
+
+## Other Resources
+
+- [Toml Builder]
+
+[Toml Builder]: https://amour_spirit.pyscriptapps.com/version-runner/latest/py_packages.html
