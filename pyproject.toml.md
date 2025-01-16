@@ -366,6 +366,11 @@ If `delay_startup = true` then the GUI Window is first displayed and all pip ins
 
 If `show_progress = true` and `delay_startup = false` then the progress window will be via the terminal window. This does not work for Flatpak, Snap or AppImage on Linux.
 
+##### libreoffice_debug_port
+
+This is the port that extensiion listens on for debugging. The default is `5678`. Generally this value does not need to be changed. See [debug](./debug) for more information.
+
+
 ### [tool.oxt.config]
 
 This is the section that contains configuration values used by the build process. In the build process tokens are loaded before configuration values. So configuration values can contain tokens from [[tool.oxt.token]](#tooloxttoken).
