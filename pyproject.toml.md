@@ -615,6 +615,25 @@ If set to `false` then the extension will not be unloaded after the install proc
 
 If you extension needs to use the install library after the install process is complete then set this value to `false`.
 
+##### cmd_clean_file_enabled
+
+This is a boolean value that determines if the extension create uninstall scripts. The default is `true`.
+
+The Extension installs Python packages depending on [[tool.oxt.requirements]](#tooloxtrequirements) and [[tool.oxt.py_packages]](#tooloxtpy_packages) that are configured.
+When this parameter is set to `true` then cleanup scripts are created (`.sh` or `.ps1`) during install. Also this will add a `Copy Command` button the uninstall dialog in the extension settings under the uninstall options.
+
+##### cmd_clean_file_prefix
+
+This is the prefix used for the cleanup scripts. The default is `cmd_clean_file_prefix = "cleanup_"` and does not require changing. This is use when cleanup scripts are created.
+Requires [cmd_clean_file_enabled](#cmd_clean_file_enabled) to be `true`.
+
+##### pip_shared_dirs
+
+This is the list of folders that are searched for file changes in Python environment.
+The default is `["bin", "lib", "include", "inc", "docs", "config"]`. Theses folders are usually in the `site-packages` folder. This only comes into play for uninstalling packages.
+Generally speaking there is no reason to change this value.
+
+
 ### [tool.oxt.locale.publisher]
 
 This section contains the various language names for the publisher.
