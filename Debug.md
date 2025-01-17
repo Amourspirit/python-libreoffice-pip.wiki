@@ -67,7 +67,7 @@ The port number is determined by the [libreoffice_debug_port](./pyproject.toml#l
 
 When the extension is installed into LibreOffice that extension install folder will contain a `.vscode` folder with the `launch.json` file. The location of the `.vscode` folder is where VS Code should be started from. This will allow VS Code to use the `launch.json` file to configure the debugger and connect to the running LibreOffice instance.
 
-### Extension install folder.
+### Extension install folder
 
 This is a little more tricky to locate. LibreOffice extensions are installed in the user profile folder.
 
@@ -82,7 +82,7 @@ On Windows this is located in:
 c:\Users\username\AppData\Roaming\LibreOffice\4\user\uno_packages\cache\uno_packages\random_name.tmp_
 ```
 
-Where `random_name.tmp_` is a randomly generated folder name. For each extension installed a new folder is created with a random name.
+Where `random_name.tmp_` is a randomly generated folder name. For each extension installed a new folder is created with a random name. Futhermore when an extension is updated or reinstalled the folder name will change.
 
 ![Screen shot of uno packages folder containig randomly named files and folders](https://github.com/user-attachments/assets/91fd8616-371f-4ef3-94ad-6025312e564c)
 
@@ -109,7 +109,9 @@ $ code .
 
 **Note:** Visusal Studio Code must have the `Python Debugger` extension installed. You can install it from the Extensions view by searching for `Python Debugger` and clicking on the Install button.
 
-### Setting debug mode in Linux/MacOS
+### Setting debug mode
+
+#### Setting debug mode in Linux/MacOS
 
 In Linux and MacOS, you can set the debug mode by running the following command in a terminal:
 
@@ -130,6 +132,23 @@ Optionally you can also set the `PYDEVD_DISABLE_FILE_VALIDATION` environment var
 ```bash
 export PYDEVD_DISABLE_FILE_VALIDATION=1
 ```
+
+#### Setting debug mode in Windows
+
+In Windows, you can set the debug mode by running the following command in a terminal:
+
+```cmd
+set "ENABLE_LIBREOFFICE_DEBUG=1"
+```
+
+The `ENABLE_LIBREOFFICE_DEBUG` environment variable must be set before starting LibreOffice. This will enable the debugger for the current terminal session. You can now start LibreOffice from the terminal:
+
+
+```cmd
+soffice --calc
+Waiting for debugger attach on port  5678
+```
+
 
 ### Attach VS Code to Debug Session
 
