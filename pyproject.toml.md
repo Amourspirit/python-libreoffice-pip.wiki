@@ -368,7 +368,7 @@ If `show_progress = true` and `delay_startup = false` then the progress window w
 
 ##### libreoffice_debug_port
 
-This is the port that extensiion listens on for debugging. The default is `5678`. Generally this value does not need to be changed. See [debug](./debug) for more information.
+This is the port that extensiion listens on for debugging. The default is `5678`. Generally this value does not need to be changed. See [debug](./Debug) for more information.
 
 
 ### [tool.oxt.config]
