@@ -8,7 +8,7 @@ If you have the [APSO](https://extensions.libreoffice.org/en/extensions/show/aps
 
 First Open VS Code in the extension folder. See [Extension install folder](#extension-install-folder) and [Starting VS Code](#starting-vs-code) for more information.
 
-Next set the `ENABLE_LIBREOFFICE_DEBUG` environment variable to `1` and start LibreOffice from the terminal. See [Setting debug mode in Linux/MacOS](#setting-debug-mode-in-linuxmacos) for more information.
+Next set the `ENABLE_LIBREOFFICE_DEBUG` environment variable to `1` and start LibreOffice from the terminal. See [Setting debug mode in Linux/MacOS](#setting-debug-mode-in-linuxmacos) and [Setting debug mode in Windows](#setting-debug-mode-in-windows) for more information.
 
 Attach VS Code to the debug session. See [Attach VS Code to Debug Session](#attach-vs-code-to-debug-session) for more information.
 
